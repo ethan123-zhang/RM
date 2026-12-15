@@ -26,7 +26,14 @@
 
 
 #include "detect_task.h"
+#include "chassis_bringup.h"
+
+/* 只有对应台架模式才把低 ID 段 / 云台反馈交给台架，正常跑车时中断里少一次调用 */
+#if CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_DM_BENCH
 #include "dm_bench.h"
+#elif CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_GIMBAL_BENCH
+#include "gimbal_bench.h"
+#endif
 
 extern CAN_HandleTypeDef hcan1;
 extern CAN_HandleTypeDef hcan2;
@@ -68,6 +75,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
     HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, rx_data);
 
+#if CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_DM_BENCH
     /* 达妙 DM 电机台架（BRINGUP_MODE 6）：反馈帧 ID = MST_ID（默认 0）、
        寄存器应答同 ID，都远低于 DJI 的 0x200 段，交给台架按帧内容区分。
        CAN1/CAN2 都转过去：台架先两路都听，指令只发在收到反馈的那一路。 */
@@ -75,6 +83,14 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
     {
         dm_bench_can_rx(rx_data, rx_header.StdId, hcan);
     }
+#elif CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_GIMBAL_BENCH
+    /* 云台四电机台架（BRINGUP_MODE 7）：记录 0x201..0x203 在哪一路、
+       以及达妙低 ID 反馈；DJI 反馈本身仍由下面的 switch 更新。 */
+    if (rx_header.DLC == 8u)
+    {
+        gimbal_bench_can_rx(rx_data, rx_header.StdId, hcan);
+    }
+#endif
 
     switch (rx_header.StdId)
     {

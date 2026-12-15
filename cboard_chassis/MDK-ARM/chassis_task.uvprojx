@@ -735,6 +735,16 @@
               <FilePath>..\application\dm_bench.c</FilePath>
             </File>
             <File>
+              <FileName>gimbal_bench.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\application\gimbal_bench.c</FilePath>
+            </File>
+            <File>
+              <FileName>gimbal_bench_logic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\application\gimbal_bench_logic.c</FilePath>
+            </File>
+            <File>
               <FileName>detect_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\application\detect_task.c</FilePath>

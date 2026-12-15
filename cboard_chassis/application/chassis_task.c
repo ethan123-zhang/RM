@@ -30,6 +30,7 @@
 #include "chassis_bringup.h" // [BRINGUP] 调车层：标定表 / 扫描模式 / 调试帧
 #include "trigger_bench.h"   // [BRINGUP] 拨弹盘台架模式（模式 5）
 #include "dm_bench.h"        // [BRINGUP] 达妙 DM 单电机台架（模式 6，位置速度）
+#include "gimbal_bench.h"    // [BRINGUP] 云台四电机台架（模式 7）
 
 #define rc_deadband_limit(input, output, dealine)        \
     {                                                    \
@@ -147,7 +148,8 @@ void chassis_task(void const *pvParameters)
     //   0 正常 / 1 单电机扫描 / 2 按键验 ID / 3 单轮速度闭环 / 4 固定电流开环
     //   5 拨弹盘台架（C610 ID7 / CAN1，KEY 选盘轴 50/100/150/200 rpm）
     //   6 达妙 DM 单电机台架（DM-J4310-2EC V1.1 / CAN1 / 位置速度模式）
-    // 阶段 0/1/3/4/5/6 都不依赖遥控器整定；标定完后改成 NORMAL 就不再走这里。
+    //   7 云台四电机台架（摩擦轮 ID1/2、拨弹盘 ID3 慢转 + 达妙 pitch 缓动）
+    // 阶段 0/1/3/4/5/6/7 都不依赖遥控器整定；标定完后改成 NORMAL 就不再走这里。
 #if CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_KEY_ID
     chassis_bringup_key_id_loop(&chassis_move);
 #elif CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_SWEEP
@@ -160,6 +162,8 @@ void chassis_task(void const *pvParameters)
     trigger_bench_loop(&chassis_move);
 #elif CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_DM_BENCH
     dm_bench_loop(&chassis_move);
+#elif CHASSIS_BRINGUP_MODE == CHASSIS_BRINGUP_MODE_GIMBAL_BENCH
+    gimbal_bench_loop(&chassis_move);
 #endif
 
     // [BRINGUP] 官方这里是死等"4 个电机 + 遥控器全部在线"，任何一个没通就
