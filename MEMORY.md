@@ -19,8 +19,9 @@
   109.7 FPS（1.46×）。精简后处理与官方 `pydev_demo` 后处理 3 图逐框一致（框差 ≤9e-5 px、分数全等），
   600 s / 116,349 帧稳定性 PASS（最小窗 193.1 FPS、RSS +1.1 MB），全板 CPU 64.5%（≈3.9/6 核）、
   BPU 单核占用 ≈57.8%。记录 [docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/](docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/README.md)，
-  工具 [tools/s100/perf/](tools/s100/perf/README.md)。**阻塞**：03.03/03.07 需 x86 OE `hb_mapper`
-  Docker 镜像 + 校准集 + 公开数据集（板/机离线）；03.02 只剩版本对表。
+  工具 [tools/s100/perf/](tools/s100/perf/README.md)。**阻塞**：03.03/03.07 需 x86 OE **3.10.0**
+  转换镜像（CPU 版 10.9 GiB，`archive.d-robotics.cc/toolchain/oe/s100_s600_oe/oe_3.10.0/`）+
+  校准集 + 公开数据集；03.02 已用官方归档与模型内嵌版本完成文档核实。
   **板端产物必须留本地备份**（2026-12-22 用户要求）：每次在 S100 上装/建/跑完，
   `py -3.12 tools/s100/backup_s100.py --slug <主题>` → `_backups/s100/<日期>-<主题>/`（不入库）；
   源码唯一来源仍是仓库 `vision/`，备份含 install 树、板端日志、colcon 引导包与 md5/一致性清单。

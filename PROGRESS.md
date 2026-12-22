@@ -55,8 +55,9 @@
 >   全板 CPU 64.5%（≈3.9/6 核，空闲基线 0.1%）、BPU 单核占用 ≈57.8%、BPU 温度 43.7–46.3 °C，PASS。
 > - **候选模型**（纯 BPU 单帧）：yolo11n 2.97 / yolov8 2.88 / yolov10 2.94 / yolo11m 7.07 /
 >   yolo12m 10.99 / yolov5x(672) 21.96 ms —— 只有 640 的 n 级模型给 150 FPS 留得出后处理预算。
-> - **阻塞**：03.03 INT8 量化流程、03.07 量化前后精度（缺 x86 OE `hb_mapper` Docker 镜像 + 校准集 +
->   公开数据集，板/机均离线）；03.02 尾项是"模型内嵌版本 vs 官方 OE 发行说明"对表。
+> - **阻塞**：03.03 INT8 量化流程、03.07 量化前后精度（需 x86 OE **3.10.0** 转换镜像——CPU 版
+>   10.9 GiB，官方归档 `archive.d-robotics.cc/toolchain/oe/s100_s600_oe/oe_3.10.0/`——+ 校准集 +
+>   公开数据集；下载占盘需用户点头）；03.02 已用官方归档 + 模型内嵌版本完成"文档核实"。
 > - **坑**：`bpu_cores=[1]` 直接崩（模型 `CORE_NUM=1` 只能 core0，`[0,1]` 无加速）；
 >   `/app/pydev_demo/utils/postprocess_utils.py` 里 `np.repeat(..., reps=)` 会 TypeError（实际生效的是 pyc）；
 >   串口长命令丢字符，长管道要落文件再 grep。
