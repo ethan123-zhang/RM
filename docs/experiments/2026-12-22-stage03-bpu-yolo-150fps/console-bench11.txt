@@ -1,0 +1,49 @@
+
+### CMD (1)
+$ cd /tmp
+cd /tmp
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_post3.py > /tmp/post3.log 2>&1
+python3 bench_post3.py > /tmp/post3.log 2>&1
+root@ubuntu:/tmp# 
+### CMD (1)
+$ echo RC=$?
+echo RC=$?
+RC=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -v -E '^\[(UCP|VP|DNN|HPL|UCPT)|BPULib' /tmp/post3.log | tail -45
+grep -v -E '^\[(UCP|VP|DNN|HPL|UCPT)|BPULib' /tmp/post3.log | tail -45
+cls0 (6400, 80) float32 contig True
+np_max_axis1: 0.352/0.360
+cv2_reduce_max: 0.251/0.256
+reduce==np.max: True
+cmp+any: 0.294/0.302
+cv2_reduce_3scales: 0.368/0.373
+np_max_3scales: 0.488/0.496
+cv2.NMSBoxes(60): 0.031/0.032
+         33101 function calls in 0.186 seconds
+
+   Ordered by: cumulative time
+   List reduced from 51 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      100    0.046    0.000    0.186    0.002 /tmp/bench_v2.py:112(post)
+      100    0.039    0.000    0.064    0.001 /tmp/bench_v2.py:37(nms_fast)
+      500    0.001    0.000    0.054    0.000 {method 'max' of 'numpy.ndarray' objects}
+      700    0.054    0.000    0.054    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      500    0.001    0.000    0.053    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/_methods.py:39(_amax)
+     3100    0.003    0.000    0.018    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/fromnumeric.py:53(_wrapfunc)
+     2400    0.003    0.000    0.017    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/fromnumeric.py:2100(clip)
+     2400    0.002    0.000    0.011    0.000 {method 'clip' of 'numpy.ndarray' objects}
+     2400    0.010    0.000    0.010    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/_methods.py:90(_clip)
+      500    0.002    0.000    0.007    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/numeric.py:615(flatnonzero)
+      200    0.002    0.000    0.004    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/shape_base.py:292(hstack)
+      200    0.000    0.000    0.004    0.000 /usr/local/lib/python3.10/dist-packages/numpy/core/einsumfunc.py:1009(einsum)
+
+
+
+GIL solo=True run_fps=321.6 np_loops=0
+GIL solo=False run_fps=315.7 np_loops=332
+root@ubuntu:/tmp# 

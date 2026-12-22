@@ -1,0 +1,22 @@
+
+### CMD (1)
+$ cd /tmp && python3 bench_yolo.py --n 400 2>&1 | grep -v '^\[UCP\]\|^\[VP\]\|^\[DNN\]\|^\[HPL\]\|^\[UCPT\]' | tail -25
+cd /tmp && python3 bench_yolo.py --n 400 2>&1 | grep -v '^\[UCP\]\|^\[VP\]\|^\[DNN\]\|^\[HPL\]\|^\[UCPT\]' | tail -25
+[BPU][[BPU_MONITOR]][281473039599296][INFO]BPULib verison(2, 1, 2)[0d3f195]!
+MODEL name=yolo11n_detect_nashe_640x640_nv12 cores=[0] input=640x640 load=0.41s
+INPUTS images_y,images_uv
+OUTPUTS output0,499,513,521,535,543
+QUANT_ATTRS axis,quant_type,scale,zero_point
+  out output0: quant_type=hbDNNQuantiType.NONE axis=0 scale=0 zp=0
+  out 499: quant_type=hbDNNQuantiType.SCALE axis=3 scale=64 zp=64
+  out 513: quant_type=hbDNNQuantiType.NONE axis=0 scale=0 zp=0
+  out 521: quant_type=hbDNNQuantiType.SCALE axis=3 scale=64 zp=64
+  out 535: quant_type=hbDNNQuantiType.NONE axis=0 scale=0 zp=0
+  out 543: quant_type=hbDNNQuantiType.SCALE axis=3 scale=64 zp=64
+IMAGE /app/res/assets/kite.jpg 1352x900
+WARMUP ok dets=12
+MODEL_ONLY: n=400 mean=2.979ms p50=2.951 p95=3.328 fps=335.7
+PRE_ONLY: n=80 mean=1.835ms p50=1.826 p95=1.877 fps=545.0
+POST_ONLY: n=80 mean=3.527ms p50=3.499 p95=3.524 fps=283.5
+E2E: n=200 mean=9.089ms p50=9.072 p95=9.566 fps=110.0
+root@ubuntu:/tmp# 

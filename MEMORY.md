@@ -14,6 +14,13 @@
   板端原无 colcon，用 WSL Jazzy 纯 Python colcon 0.21.3 临时引导到 `/usr/local`（网络恢复后换 apt），
   并先校时（原慢 17.3 h）。规范见 [决策稿](docs/decisions/2026-12-22-vision-workspace-and-conventions.md)，
   证据 [docs/experiments/2026-12-22-stage02-ros-workspace/](docs/experiments/2026-12-22-stage02-ros-workspace/README.md)。
+  **阶段 03 已完成主体（2026-12-22）**：官方 YOLO11n 640 在 S100 上 **单流端到端 6.27 ms / 159.6 FPS**
+  （1440×1080 输入、800 帧）、**两线程流水线 190.6 FPS**、**NV12 直供 218.5 FPS**；官方样例同条件
+  109.7 FPS（1.46×）。精简后处理与官方 `pydev_demo` 后处理 3 图逐框一致（框差 ≤9e-5 px、分数全等），
+  600 s / 116,349 帧稳定性 PASS（最小窗 193.1 FPS、RSS +1.1 MB），全板 CPU 64.5%（≈3.9/6 核）、
+  BPU 单核占用 ≈57.8%。记录 [docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/](docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/README.md)，
+  工具 [tools/s100/perf/](tools/s100/perf/README.md)。**阻塞**：03.03/03.07 需 x86 OE `hb_mapper`
+  Docker 镜像 + 校准集 + 公开数据集（板/机离线）；03.02 只剩版本对表。
   **板端产物必须留本地备份**（2026-12-22 用户要求）：每次在 S100 上装/建/跑完，
   `py -3.12 tools/s100/backup_s100.py --slug <主题>` → `_backups/s100/<日期>-<主题>/`（不入库）；
   源码唯一来源仍是仓库 `vision/`，备份含 install 树、板端日志、colcon 引导包与 md5/一致性清单。

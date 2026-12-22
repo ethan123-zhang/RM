@@ -1,0 +1,101 @@
+
+### CMD (1)
+$ ls -R /app/pydev_demo | head -70
+ls -R /app/pydev_demo | head -70
+/app/pydev_demo:
+01_classification_sample
+02_detection_sample
+03_instance_segmentation_sample
+04_pose_sample
+05_open_instance_seg_sample
+06_lane_detection_sample
+07_speech_sample
+08_OCR_sample
+09_usb_camera_sample
+10_mipi_camera_sample
+11_web_display_camera_sample
+README.md
+models
+requirements.txt
+utils
+
+/app/pydev_demo/01_classification_sample:
+01_resnet18
+02_mobilenetv2
+
+/app/pydev_demo/01_classification_sample/01_resnet18:
+README.md
+resnet18.py
+
+/app/pydev_demo/01_classification_sample/02_mobilenetv2:
+README.md
+mobilenetv2.py
+
+/app/pydev_demo/02_detection_sample:
+01_ultralytics_yolov5x
+02_ultralytics_yolo11
+
+/app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x:
+README.md
+ultralytics_yolov5x.py
+
+/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11:
+README.md
+ultralytics_yolo11.py
+
+/app/pydev_demo/03_instance_segmentation_sample:
+01_unetmobilenet
+02_ultralytics_yolo11_seg
+
+/app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet:
+README.md
+unet_mobilenet.py
+
+/app/pydev_demo/03_instance_segmentation_sample/02_ultralytics_yolo11_seg:
+README.md
+ultralytics_yolo11_seg.py
+
+/app/pydev_demo/04_pose_sample:
+01_ultralytics_yolo11_pose
+
+/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose:
+README.md
+ultralytics_yolo11_pose.py
+
+/app/pydev_demo/05_open_instance_seg_sample:
+01_yoloe11_seg
+
+/app/pydev_demo/05_open_instance_seg_sample/01_yoloe11_seg:
+README.md
+yoloe11_seg.py
+
+/app/pydev_demo/06_lane_detection_sample:
+01_lanenet
+
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ grep -rn -i 'fps\|perf_counter\|bench' /app/pydev_demo --include=*.py | head -20
+grep -rn -i 'fps\|perf_counter\|bench' /app/pydev_demo --include=*.py | head -20
+/app/pydev_demo/09_usb_camera_sample/usb_camera_yolov5x.py:241:    # Set camera parameters: MJPEG codec, resolution 1920x1080, 30 FPS
+/app/pydev_demo/09_usb_camera_sample/usb_camera_yolov5x.py:244:    cap.set(cv2.CAP_PROP_FPS, 30)
+/app/pydev_demo/10_mipi_camera_sample/02_mipi_camera_dump.py:7:    print("Usage: python3 mipi_camera_dump.py -f <fps> -c <count> "
+/app/pydev_demo/10_mipi_camera_sample/02_mipi_camera_dump.py:19:    fps = count = weight = height = None
+/app/pydev_demo/10_mipi_camera_sample/02_mipi_camera_dump.py:23:            fps = int(arg)
+/app/pydev_demo/10_mipi_camera_sample/02_mipi_camera_dump.py:32:    if fps is None or count is None or weight is None or height is None:
+/app/pydev_demo/10_mipi_camera_sample/02_mipi_camera_dump.py:37:    ret = cam.open_cam(0, -1, fps, weight, height)
+/app/pydev_demo/11_web_display_camera_sample/mipi_camera_web_yolov5x.py:40:FPS = 30
+/app/pydev_demo/11_web_display_camera_sample/mipi_camera_web_yolov5x.py:232:        self.cam.open_cam(0, -1, FPS, [512, 1920], [512, 1072])
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls /app/model
+ls /app/model
+basic
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/../../.. 2>/dev/null
+ls /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/../../.. 2>/dev/null
+40pin_samples   communication_demo  multimedia_samples  timesync_demo
+Can             ipcbox_sample       pydev_demo          tuning_tool
+cdev_demo       model               pyhbipchal_sample
+chip_base_test  multimedia_demo     res
+root@ubuntu:~/vision_ws# 

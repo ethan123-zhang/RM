@@ -1,0 +1,39 @@
+
+### CMD (1)
+$ cd /tmp && python3 bench_pre2.py 2>&1 | grep -v '^\[UCP\|^\[VP\|^\[DNN\|^\[HPL\|^\[UCPT\|BPULib' | tail -40
+cd /tmp && python3 bench_pre2.py 2>&1 | grep -v '^\[UCP\|^\[VP\|^\[DNN\|^\[HPL\|^\[UCPT\|BPULib' | tail -40
+cv2 threads default=6 img=1352x900
+nt=1 resize_640x426: min=5.028 mean=5.044
+nt=1 resize_640x640: min=6.027 mean=6.039
+nt=1 resize_640x426_nn: min=0.808 mean=0.819
+nt=1 resize_2160x1440: min=5.887 mean=5.908
+nt=2 resize_640x426: min=2.539 mean=2.552
+nt=2 resize_640x640: min=3.061 mean=3.072
+nt=2 resize_640x426_nn: min=0.418 mean=0.425
+nt=2 resize_2160x1440: min=3.611 mean=3.624
+nt=3 resize_640x426: min=2.532 mean=2.551
+nt=3 resize_640x640: min=2.061 mean=2.071
+nt=3 resize_640x426_nn: min=0.419 mean=0.425
+nt=3 resize_2160x1440: min=2.488 mean=2.499
+nt=4 resize_640x426: min=1.293 mean=1.307
+nt=4 resize_640x640: min=2.060 mean=2.069
+nt=4 resize_640x426_nn: min=0.214 mean=0.222
+nt=4 resize_2160x1440: min=2.493 mean=2.501
+nt=6 resize_640x426: min=1.301 mean=1.314
+nt=6 resize_640x640: min=1.052 mean=1.068
+nt=6 resize_640x426_nn: min=0.216 mean=0.223
+nt=6 resize_2160x1440: min=1.373 mean=1.385
+nt=1 cvtColor640: min=0.879 mean=0.887
+nt=4 cvtColor640: min=0.234 mean=0.239
+anchors over thres: [35, 23, 0]
+p_cls_max: 0.488/0.499
+p_dequant_all: 1.926/1.951
+p_dequant_sel: 0.062/0.064
+p_dfl: 0.161/0.164
+cores=[0]: run min=2.854 mean=3.012
+cores=[0, 1]: run min=2.819 mean=2.974
+cores=[0, 1, 2, 3]: run min=2.873 mean=3.022
+[E][11585][12-22][18:02:01:892][hb_ucp.cpp:59][python3][UCP] schedule backend unsupported, expect 0B10000001, but get 0B10
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  UCP Error (code: -100001, desc: Argument is invalid, please check error log) yolo11n_detect_nashe_640x640_nv12 hbUCPSubmitTask failed
+root@ubuntu:/tmp# 

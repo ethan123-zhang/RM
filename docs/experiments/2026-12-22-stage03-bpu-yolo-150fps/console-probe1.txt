@@ -1,0 +1,78 @@
+
+### CMD (1)
+$ ls /app
+ls /app
+40pin_samples   communication_demo  multimedia_samples  timesync_demo
+Can             ipcbox_sample       pydev_demo          tuning_tool
+cdev_demo       model               pyhbipchal_sample
+chip_base_test  multimedia_demo     res
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/
+ls /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/
+README.md  ultralytics_yolo11.py
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ wc -l /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/*.py /app/pydev_demo/02_detection_sample/*/*.py 2>/dev/null
+wc -l /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/*.py /app/pydev_demo/02_detection_sample/*/*.py 2>/dev/null
+  260 /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ultralytics_yolo11.py
+  236 /app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x/ultralytics_yolov5x.py
+  260 /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ultralytics_yolo11.py
+  756 total
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls /opt/hobot/model/s100/basic/ | head -25
+ls /opt/hobot/model/s100/basic/ | head -25
+cn_PP-OCRv3_det_infer-deploy_640x640_nv12.hbm
+cn_PP-OCRv3_rec_infer-deploy_48x320_rgb.hbm
+deeplabv3plus_dilation1248_1024x2048_nv12.hbm
+fcos_efficientnetb0_512x512_nv12.hbm
+lanenet256x512.hbm
+mobilenetv2_224x224_nv12.hbm
+resnet18_224x224_nv12.hbm
+unet_mobilenet_1024x2048_nv12.hbm
+yolo11m_detect_nashe_640x640_nv12.hbm
+yolo11n_detect_nashe_640x640_nv12.hbm
+yolo11n_pose_nashe_640x640_nv12.hbm
+yolo11n_seg_nashe_640x640_nv12.hbm
+yolo12m_detect_nashe_640x640_nv12.hbm
+yoloe_11s_seg_pf_nashe_640x640_nv12.hbm
+yolov10_640x640_nv12.hbm
+yolov2_darknet19_608x608_nv12.hbm
+yolov3_darknet53_416x416_nv12.hbm
+yolov5x_672x672_nv12.hbm
+yolov8_640x640_nv12.hbm
+yolov8n_seg_640x640_nv12.hbm
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ hbdk_version 2>&1 | head -3
+hbdk_version 2>&1 | head -3
+-bash: hbdk_version: command not found
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ pip list 2>/dev/null | grep -i -E 'hbm|hobot|torch|onnx|opencv|numpy|tornado'
+pip list 2>/dev/null | grep -i -E 'hbm|hobot|torch|onnx|opencv|numpy|tornado'
+HBMRuntime                           0.1.0
+hobot-dnn                            4.0.3
+Hobot.GPIO                           0.0.2
+hobot-vio                            4.0.3
+numpy                                1.26.4
+opencv-python                        4.11.0.86
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ps aux --sort=-%cpu | head -7
+ps aux --sort=-%cpu | head -7
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root        1900  0.1  0.0   3840  1664 ?        S    15:45   0:08 hsm_log -f /log/hsm/message -r 2048 -n 200
+root        3792  0.1  0.0      0     0 ?        S    15:45   0:11 [irq/72-ttyS0]
+root           1  0.0  0.1 169344 15040 ?        Ss   15:45   0:01 /sbin/init
+root           2  0.0  0.0      0     0 ?        S    15:45   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        I<   15:45   0:00 [rcu_gp]
+root           4  0.0  0.0      0     0 ?        I<   15:45   0:00 [rcu_par_gp]
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ nproc; cat /sys/devices/system/cpu/cpufreq/scaling_governor
+nproc; cat /sys/devices/system/cpu/cpufreq/scaling_governor
+6
+cat: /sys/devices/system/cpu/cpufreq/scaling_governor: No such file or directory
+root@ubuntu:~/vision_ws# 

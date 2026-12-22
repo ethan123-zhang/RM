@@ -1,0 +1,37 @@
+
+### CMD (1)
+$ du -sh /app/pydev_demo /app/model/basic
+du -sh /app/pydev_demo /app/model/basic
+35M	/app/pydev_demo
+0	/app/model/basic
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls -la /app/pydev_demo/utils /app/pydev_demo/models
+ls -la /app/pydev_demo/utils /app/pydev_demo/models
+lrwxrwxrwx 1 root video   16 Aug 29  2025 /app/pydev_demo/models -> /app/model/basic
+
+/app/pydev_demo/utils:
+total 68
+drwxrwxr-x  3 root video  4096 Dec 21 23:03 .
+drwxrwxr-x 14 root video  4096 Aug 29  2025 ..
+-rwxrwxr-x  1 root video   162 Aug  6  2025 __init__.py
+drwxr-xr-x  2 root root   4096 Dec 21 23:03 __pycache__
+-rwxrwxr-x  1 root video  7752 Aug  6  2025 common_utils.py
+-rwxrwxr-x  1 root video  8273 Aug  6  2025 draw_utils.py
+-rwxrwxr-x  1 root video 22087 Aug 18  2025 postprocess_utils.py
+-rwxrwxr-x  1 root video  6048 Aug  6  2025 preprocess_utils.py
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls -la /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/
+ls -la /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/
+total 24
+drwxrwxr-x 2 root video  4096 Aug 29  2025 .
+drwxrwxr-x 4 root video  4096 Aug 29  2025 ..
+-rw-rw-r-- 1 root video  3064 Aug 18  2025 README.md
+-rwxrwxr-x 1 root video 10406 Aug 18  2025 ultralytics_yolo11.py
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd /app/pydev_demo && tar -czf /tmp/pydev_src.tgz utils 02_detection_sample/02_ultralytics_yolo11 README.md requirements.txt && ls -l /tmp/pydev_src.tgz
+cd /app/pydev_demo && tar -czf /tmp/pydev_src.tgz utils 02_detection_sample/02_ultralytics_yolo11 README.md requirements.txt && ls -l / tmp/pydev_src.tgz
+-rw-r--r-- 1 root root 32130 Dec 22 17:55 /tmp/pydev_src.tgz
+root@ubuntu:/app/pydev_demo# 

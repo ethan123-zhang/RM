@@ -1,0 +1,42 @@
+
+### CMD (1)
+$ cd /tmp
+cd /tmp
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_final.py --mode parity --src-size 1440x1080 > /tmp/parity2.log 2>&1
+python3 bench_final.py --mode parity --src-size 1440x1080 > /tmp/parity2.log 2>&1
+root@ubuntu:/tmp# 
+### CMD (1)
+$ echo RC=$?
+echo RC=$?
+RC=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'PARITY' /tmp/parity2.log
+grep -E 'PARITY' /tmp/parity2.log
+PARITY kite.jpg 1440x1080 ref_dets=12 lean_dets=12 ids_equal=True max_box_diff=6.29e-05 max_score_diff=0.00e+00 PASS
+PARITY bus.jpg 1440x1080 ref_dets=5 lean_dets=5 ids_equal=True max_box_diff=5.72e-05 max_score_diff=0.00e+00 PASS
+PARITY office_desk.jpg 1440x1080 ref_dets=10 lean_dets=10 ids_equal=True max_box_diff=8.87e-05 max_score_diff=0.00e+00 PASS
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_final.py --mode bench --n 600 --src-size 1440x1080 > /tmp/bench1440b.log 2>&1
+python3 bench_final.py --mode bench --n 600 --src-size 1440x1080 > /tmp/bench1440b.log 2>&1
+
+### CMD (1)
+$ echo RC2=$?
+echo RC2=$?
+root@ubuntu:/tmp# echo RC2=$?
+RC2=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES' /tmp/bench1440b.log
+grep -E 'MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES' /tmp/bench1440b.log
+  MODEL_ONLY: n=600 mean=2.952ms p50=2.918 p95=3.313 max=3.560 fps=338.8
+  PRE: n=600 mean=1.502ms p50=1.493 p95=1.540 max=1.828 fps=665.9
+  POST: n=600 mean=1.262ms p50=1.247 p95=1.382 max=3.272 fps=792.4
+  E2E_SERIAL: n=600 mean=6.328ms p50=6.307 p95=6.779 max=7.154 fps=158.0
+  PIPE2: frames=600 wall=3.138s fps=191.2 err=[]
+  PIPE3: frames=600 wall=3.166s fps=189.5
+RES rss_kb=122688 temps=[46.8, 49.0, 45.9, 46.8, 47.8]
+root@ubuntu:/tmp# 

@@ -1,0 +1,43 @@
+
+### CMD (1)
+$ ls /usr/include | grep -i -E 'hbm|hobot|ucp|dnn' ; ls /usr/local/include 2>/dev/null | head -10
+ls /usr/include | grep -i -E 'hbm|hobot|ucp|dnn' ; ls /usr/local/include 2>/dev/null | head -10
+hobot
+hobot_ota_hl.h
+platform_hbm.h
+root@ubuntu:/tmp# 
+### CMD (1)
+$ ls /usr/bin | grep -i -E 'bpu|hbm|hobot|perf' | head -10
+ls /usr/bin | grep -i -E 'bpu|hbm|hobot|perf' | head -10
+bpu_file_test
+bpu_simple_test
+bpu_spec_test
+gnome-shell-perf-tool
+hobot-adbd
+hobot-appinit.sh
+hobot-automount.sh
+hobot-bl31-log-timesync.sh
+hobot-init-hb_hsm_log_server.sh
+hobot-init-hb_st_server.sh
+root@ubuntu:/tmp# 
+### CMD (1)
+$ cd /tmp && python3 bench_post2.py 2>&1 | grep -v '^\[UCP\|^\[VP\|^\[DNN\|^\[HPL\|^\[UCPT\|BPULib' | tail -30
+cd /tmp && python3 bench_post2.py 2>&1 | grep -v '^\[UCP\|^\[VP\|^\[DNN\|^\[HPL\|^\[UCPT\|BPULib' | tail -30
+img=1352x900
+resize_linear: min=1.297 mean=1.312
+resize_area: min=2.847 mean=2.892
+resize_nearest: min=0.219 mean=0.224
+resize_l2exact: min=2.927 mean=3.539
+--- post parts ---
+max4d_axis-1: min=0.485 mean=0.495
+max_reshape: min=0.485 mean=0.493
+max_flat_view: min=0.123 mean=0.129
+argmax4d: min=0.494 mean=0.498
+anchors: [27, 20, 0]
+idx_conv: 0.042/0.043
+dequant: 0.057/0.059
+dfl+anchor: 0.535/0.557
+concat: 0.007/0.007
+nms(trivial per-class sort): 0.036/0.038
+scale_coords: 0.048/0.050
+root@ubuntu:/tmp# 

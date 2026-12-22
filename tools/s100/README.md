@@ -73,3 +73,10 @@ py -3.12 backup_s100.py --port COM27 --slug stage02
 
 板端收集脚本是 `backup_collect.sh`（上传到 `/tmp` 执行，只打包不改系统），产物留在
 `/tmp/s100_backup/`，断线后可只重跑拉取。
+
+## 5. 板端性能基准（阶段 03）
+
+BPU 模型吞吐与端到端帧率工具在 [perf/](perf/README.md)：`bench_yolo11_s100.py`（分阶段计时 +
+parity + 10 min 稳定性）、`bench_model_one.py`（单模型纯 BPU 耗时）。
+2026-12-22 实测 YOLO11n 640 单流端到端 6.27 ms / 159.6 FPS、PIPE2 190.6 FPS，记录见
+[docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/](../../docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/README.md)。

@@ -1,7 +1,12 @@
 # 项目进度
 
 > 唯一“现在进行时”。每次会话结束更新；历史细节放 `docs/issues/` 与 `docs/decisions/`。
-> 最后更新：2026-12-22（**阶段 02 ROS 2 工作空间板端验收通过**：`vision/` 四包在 S100 上
+> 最后更新：2026-12-22（**阶段 03 BPU 通用模型部署首次执行：YOLO11n 640 跑到 150 帧达标线**：
+> 官方模型单流端到端 **6.27 ms / 159.6 FPS**（1440×1080、800 帧），两线程流水线 **190.6 FPS**，
+> NV12 直供 **218.5 FPS**；同条件官方样例 109.7 FPS（1.46×）。精简后处理与官方 3 图逐框一致，
+> 10 min 稳定性 PASS（116,349 帧，最小窗 193.1 FPS，RSS +1.1 MB）。证据
+> [2026-12-22-stage03-bpu-yolo-150fps](docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/README.md)）
+> 上一轮：2026-12-22（**阶段 02 ROS 2 工作空间板端验收通过**：`vision/` 四包在 S100 上
 > `colcon build` 4 包 7.4 s / 0 错误，统一 launch 起 3 节点、SIGINT 后 0 僵尸，改 yaml fps 5→10
 > 实测 5.001→10.008 Hz，日志目录与节点 params 行可反查，多线程自检 multi=2 / single=1；
 > 板端原无 colcon 且无网，用 WSL Jazzy 纯 Python 版临时引导；先校时修掉慢 17.3 h。
@@ -34,6 +39,28 @@
 > 2026-11-29 下午（GUI 演示验收：clear/spin_track 各一局，无代码改动）
 
 ## 当前接续（优先于下方 2026-11-26 的历史状态）
+
+> **🆕 2026-12-22 阶段 03 首次执行 · YOLO11n 跑到 150 帧（本轮）**：
+> 计划 03.01–03.07，记录
+> [docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/](docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/README.md)，
+> 工具 [tools/s100/perf/](tools/s100/perf/README.md)。
+> - **硬指标**：YOLO11n 640×640 INT8，单流端到端（1440×1080 BGR → letterbox NV12 → BPU → DFL+NMS）
+>   ≥150 FPS。实测 **E2E_SERIAL 6.266 ms / 159.6 FPS**（p95 6.71 ms）、**PIPE2 190.6 FPS**、
+>   **E2E_NV12（相机/ISP 直供）4.576 ms / 218.5 FPS**；原生尺寸三图轮转单线程 171.9 FPS。
+> - **基线**：官方 `ultralytics_yolo11.py` 同模型同分辨率 9.12 ms / 109.7 FPS（后处理 3.88 ms 占大头）。
+>   BPU 推理本身 2.98 ms 没变；提升来自后处理 3.88→1.02 ms、预处理 1.75→1.50 ms。
+> - **正确性**：精简实现 vs 官方 `/app/pydev_demo/utils` 后处理，3 图 `ids_equal=True`、
+>   框差 ≤8.87e-05 px、分数全等；预处理 Y 输出逐字节一致（UV 仅奇数 letterbox 偏移的 1 行边界差）。
+> - **稳定性/资源**：600 s 连跑 116,349 帧，19 个 30 s 窗 fps 193.1–194.4、RSS 122 MB（+1.1 MB）、
+>   全板 CPU 64.5%（≈3.9/6 核，空闲基线 0.1%）、BPU 单核占用 ≈57.8%、BPU 温度 43.7–46.3 °C，PASS。
+> - **候选模型**（纯 BPU 单帧）：yolo11n 2.97 / yolov8 2.88 / yolov10 2.94 / yolo11m 7.07 /
+>   yolo12m 10.99 / yolov5x(672) 21.96 ms —— 只有 640 的 n 级模型给 150 FPS 留得出后处理预算。
+> - **阻塞**：03.03 INT8 量化流程、03.07 量化前后精度（缺 x86 OE `hb_mapper` Docker 镜像 + 校准集 +
+>   公开数据集，板/机均离线）；03.02 尾项是"模型内嵌版本 vs 官方 OE 发行说明"对表。
+> - **坑**：`bpu_cores=[1]` 直接崩（模型 `CORE_NUM=1` 只能 core0，`[0,1]` 无加速）；
+>   `/app/pydev_demo/utils/postprocess_utils.py` 里 `np.repeat(..., reps=)` 会 TypeError（实际生效的是 pyc）；
+>   串口长命令丢字符，长管道要落文件再 grep。
+> - **下一步**：03.03/03.07 等网络恢复拉 OE 镜像；相机到货后按 E2E_NV12 预算接 ISP 出 640×640 NV12。
 
 > **🆕 2026-12-22 阶段 02 首次执行 · ROS 2 工作空间板端四项验收通过（本轮）**：
 > 代码 [vision/](vision/README.md)，工具 [tools/s100/](tools/s100/README.md)，

@@ -1,0 +1,21 @@
+
+### CMD (1)
+$ cd /tmp
+cd /tmp
+root@ubuntu:/tmp# 
+### CMD (1)
+$ for m in yolo11n_detect_nashe_640x640_nv12 yolo11m_detect_nashe_640x640_nv12 yolo12m_detect_nashe_640x640_nv12 yolov8_640x640_nv12 yolov10_640x640_nv12 yolov5x_672x672_nv12 fcos_efficientnetb0_512x512_nv12; do python3 /tmp/bench_model_one.py /opt/hobot/model/s100/basic/$m.hbm --n 200 2>/dev/null | grep '^MODEL'; done > /tmp/models.log 2>&1
+for m in yolo11n_detect_nashe_640x640_nv12 yolo11m_detect_nashe_640x640_nv12 yolo12m_detect_nashe_640x640_nv12 yolov8_640x640_nv12 yolov10_640x640_nv12 yolov5x_672x672_nv12 fcos_efficientnetb0_512x512_nv12; do python3 /tmp/bench_model_one.py /opt/hobot/model/s100/basic/$m.hbm --n 200 2>/dev/null | grep '^MODEL'; done > /tmp/models.log 2>&1
+
+### CMD (1)
+$ cat /tmp/models.log
+cat /tmp/models.log
+root@ubuntu:/tmp# cat /tmp/models.log
+MODEL /opt/hobot/model/s100/basic/yolo11n_detect_nashe_640x640_nv12.hbm inputs=images_y[1, 640, 640, 1] images_uv[1, 320, 320, 2] mean_ms=2.973 p95_ms=3.347 fps=336.3 first_run_ms=74.0
+MODEL /opt/hobot/model/s100/basic/yolo11m_detect_nashe_640x640_nv12.hbm inputs=images_y[1, 640, 640, 1] images_uv[1, 320, 320, 2] mean_ms=7.074 p95_ms=7.442 fps=141.4 first_run_ms=8.7
+MODEL /opt/hobot/model/s100/basic/yolo12m_detect_nashe_640x640_nv12.hbm inputs=images_y[1, 640, 640, 1] images_uv[1, 320, 320, 2] mean_ms=10.986 p95_ms=11.350 fps=91.0 first_run_ms=12.4
+MODEL /opt/hobot/model/s100/basic/yolov8_640x640_nv12.hbm inputs=images_y[1, 640, 640, 1] images_uv[1, 320, 320, 2] mean_ms=2.880 p95_ms=3.246 fps=347.3 first_run_ms=62.6
+MODEL /opt/hobot/model/s100/basic/yolov10_640x640_nv12.hbm inputs=images_y[1, 640, 640, 1] images_uv[1, 320, 320, 2] mean_ms=2.936 p95_ms=3.262 fps=340.6 first_run_ms=64.9
+MODEL /opt/hobot/model/s100/basic/yolov5x_672x672_nv12.hbm inputs=data_y[1, 672, 672, 1] data_uv[1, 336, 336, 2] mean_ms=21.955 p95_ms=22.313 fps=45.5 first_run_ms=23.5
+MODEL /opt/hobot/model/s100/basic/fcos_efficientnetb0_512x512_nv12.hbm inputs=input.1_y[1, 512, 512, 1] input.1_uv[1, 256, 256, 2] mean_ms=2.509 p95_ms=2.834 fps=398.5 first_run_ms=58.1
+root@ubuntu:/tmp# 

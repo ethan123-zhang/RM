@@ -1,0 +1,49 @@
+
+### CMD (1)
+$ cd /tmp
+cd /tmp
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_final.py --mode bench --n 600 --src-size 1440x1080 > /tmp/bench1440.log 2>&1
+python3 bench_final.py --mode bench --n 600 --src-size 1440x1080 > /tmp/bench1440.log 2>&1
+
+### CMD (1)
+$ echo RC=$?
+echo RC=$?
+root@ubuntu:/tmp# echo RC=$?
+RC=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES|model=' /tmp/bench1440.log
+grep -E 'MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES|model=' /tmp/bench1440.log
+model=yolo11n_detect_nashe_640x640_nv12 input=640x640 frames=3 src=1440x1080
+  MODEL_ONLY: n=600 mean=2.951ms p50=2.917 p95=3.313 max=3.552 fps=338.8
+  PRE: n=600 mean=1.510ms p50=1.499 p95=1.576 max=1.790 fps=662.4
+  POST: n=600 mean=1.955ms p50=1.942 p95=2.040 max=2.400 fps=511.5
+  E2E_SERIAL: n=600 mean=6.835ms p50=6.929 p95=7.388 max=7.960 fps=146.3
+  PIPE2: frames=600 wall=3.538s fps=169.6 err=[]
+  PIPE3: frames=600 wall=3.456s fps=173.6
+RES rss_kb=122816 temps=[46.8, 48.7, 45.9, 46.5, 47.6]
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_final.py --mode bench --n 600 > /tmp/benchnative.log 2>&1
+python3 bench_final.py --mode bench --n 600 > /tmp/benchnative.log 2>&1
+
+### CMD (1)
+$ echo RC2=$?
+echo RC2=$?
+root@ubuntu:/tmp# echo RC2=$?
+RC2=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES|model=' /tmp/benchnative.log
+grep -E 'MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES|model=' /tmp/benchnative.log
+model=yolo11n_detect_nashe_640x640_nv12 input=640x640 frames=3 src=1352x900
+  MODEL_ONLY: n=600 mean=3.017ms p50=2.987 p95=3.381 max=3.684 fps=331.5
+  PRE: n=600 mean=1.151ms p50=1.414 p95=1.646 max=2.459 fps=868.5
+  POST: n=600 mean=1.296ms p50=1.287 p95=1.353 max=1.819 fps=771.8
+  E2E_SERIAL: n=600 mean=6.372ms p50=6.299 p95=7.205 max=8.518 fps=156.9
+  PIPE2: frames=600 wall=3.352s fps=179.0 err=[]
+  PIPE3: frames=600 wall=3.166s fps=189.5
+RES rss_kb=127872 temps=[45.7, 47.9, 45.2, 45.9, 46.8]
+root@ubuntu:/tmp# 

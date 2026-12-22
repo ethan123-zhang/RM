@@ -1,0 +1,27 @@
+
+### CMD (1)
+$ python3 -c "import cv2; img=cv2.imread('/app/res/assets/kite.jpg'); cv2.imwrite('/tmp/kite1440.jpg', cv2.resize(img,(1440,1080)))"
+python3 -c "import cv2; img=cv2.imread('/app/res/assets/kite.jpg'); cv2.imwrite('/tmp/kite1440.jpg', cv2.resize(img,(1440,1080)))"
+root@ubuntu:/tmp# 
+### CMD (1)
+$ ls -l /tmp/kite1440.jpg
+ls -l /tmp/kite1440.jpg
+-rw-r--r-- 1 root root 426547 Dec 22 18:27 /tmp/kite1440.jpg
+root@ubuntu:/tmp# 
+### CMD (1)
+$ cd /tmp && python3 bench_yolo.py --img /tmp/kite1440.jpg --n 300 > /tmp/official1440.log 2>&1
+cd /tmp && python3 bench_yolo.py --img /tmp/kite1440.jpg --n 300 > /tmp/official1440.log 2>&1
+root@ubuntu:/tmp# 
+### CMD (1)
+$ echo RC=$?
+echo RC=$?
+RC=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'MODEL_ONLY|PRE_ONLY|POST_ONLY|E2E' /tmp/official1440.log
+grep -E 'MODEL_ONLY|PRE_ONLY|POST_ONLY|E2E' /tmp/official1440.log
+MODEL_ONLY: n=300 mean=2.977ms p50=2.943 p95=3.365 fps=335.9
+PRE_ONLY: n=60 mean=1.752ms p50=1.738 p95=1.812 fps=570.7
+POST_ONLY: n=60 mean=3.881ms p50=3.867 p95=3.942 fps=257.7
+E2E: n=150 mean=9.118ms p50=9.075 p95=9.581 fps=109.7
+root@ubuntu:/tmp# 

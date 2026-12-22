@@ -1,0 +1,31 @@
+nohup: ignoring input
+[UCP]: log level = 3
+[UCP]: UCP version = 3.7.3
+[VP]: log level = 3
+[DNN]: log level = 3
+[HPL]: log level = 3
+[UCPT]: log level = 6
+[BPU][[BPU_MONITOR]][281473527711424][INFO]BPULib verison(2, 1, 2)[0d3f195]!
+[DNN] HBTL_EXT_DNN log level:6
+[DNN]: 3.7.3_(4.2.11 HBRT)
+STABILITY start seconds=600.0 target_fps=150.0
+  win t=  30.0s fps= 193.5 cpu= 64.2% rss=122176kB temps=45.2/47.6/46.3
+  win t=  60.0s fps= 193.4 cpu= 64.4% rss=122176kB temps=45.0/47.0/45.6
+  win t=  90.0s fps= 193.9 cpu= 64.3% rss=122176kB temps=44.1/46.5/45.2
+  win t= 120.0s fps= 193.6 cpu= 64.6% rss=122176kB temps=44.1/45.9/44.8
+  win t= 150.0s fps= 194.0 cpu= 64.5% rss=122176kB temps=43.9/45.7/44.6
+  win t= 180.0s fps= 193.8 cpu= 64.6% rss=122176kB temps=43.4/45.2/44.1
+  win t= 210.0s fps= 194.4 cpu= 64.7% rss=122176kB temps=43.4/45.4/44.1
+  win t= 240.0s fps= 193.1 cpu= 64.2% rss=122176kB temps=43.4/45.6/44.3
+  win t= 270.0s fps= 194.4 cpu= 64.8% rss=122176kB temps=43.4/45.4/43.9
+  win t= 300.0s fps= 194.0 cpu= 64.3% rss=122176kB temps=43.2/45.2/43.9
+  win t= 330.0s fps= 194.4 cpu= 64.9% rss=122176kB temps=43.5/45.4/44.3
+  win t= 360.0s fps= 193.9 cpu= 64.6% rss=122176kB temps=43.2/45.6/44.3
+  win t= 390.0s fps= 193.8 cpu= 64.7% rss=122176kB temps=43.4/45.6/44.1
+  win t= 420.0s fps= 194.4 cpu= 64.9% rss=122176kB temps=43.2/45.4/44.1
+  win t= 450.0s fps= 194.2 cpu= 64.5% rss=122176kB temps=43.2/45.4/44.1
+  win t= 480.0s fps= 193.1 cpu= 64.3% rss=122176kB temps=43.2/45.2/43.9
+  win t= 510.0s fps= 194.4 cpu= 64.7% rss=122176kB temps=43.2/45.4/43.9
+  win t= 540.0s fps= 194.0 cpu= 64.6% rss=122176kB temps=43.5/45.6/44.5
+  win t= 570.1s fps= 194.2 cpu= 64.7% rss=122176kB temps=43.2/45.0/43.9
+STABILITY done frames=116349 wall=600.0s fps=193.9 min_win_fps=193.1 rss_kb=121024->122176 (delta=1152) temps=[42.8, 45.0, 42.2, 43.2, 43.7] err=[] verdict=PASS

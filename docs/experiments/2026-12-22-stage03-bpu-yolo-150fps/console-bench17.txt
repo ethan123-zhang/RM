@@ -1,0 +1,51 @@
+
+### CMD (1)
+$ cd /tmp
+cd /tmp
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_final.py --mode bench --n 800 --src-size 1440x1080 > /tmp/bench1440c.log 2>&1
+python3 bench_final.py --mode bench --n 800 --src-size 1440x1080 > /tmp/bench1440c.log 2>&1
+
+### CMD (1)
+$ echo RC=$?
+echo RC=$?
+root@ubuntu:/tmp# echo RC=$?
+RC=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'model=|MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES' /tmp/bench1440c.log
+grep -E 'model=|MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES' /tmp/bench1440c.log
+model=yolo11n_detect_nashe_640x640_nv12 input=640x640 frames=3 src=1440x1080
+  MODEL_ONLY: n=800 mean=2.981ms p50=2.951 p95=3.349 max=3.700 fps=335.5
+  PRE: n=800 mean=1.501ms p50=1.492 p95=1.536 max=1.809 fps=666.2
+  POST: n=800 mean=1.015ms p50=1.012 p95=1.050 max=1.512 fps=985.0
+  E2E_SERIAL: n=800 mean=6.266ms p50=6.242 p95=6.710 max=8.291 fps=159.6
+  E2E_NV12: n=800 mean=4.576ms p50=4.537 p95=4.956 max=5.329 fps=218.5
+  PIPE2: frames=800 wall=4.197s fps=190.6 err=[]
+  PIPE3: frames=800 wall=4.119s fps=194.2
+RES rss_kb=122816 temps=[46.7, 48.5, 45.7, 46.5, 47.4]
+root@ubuntu:/tmp# 
+### CMD (1)
+$ python3 bench_final.py --mode bench --n 800 > /tmp/benchnative2.log 2>&1
+python3 bench_final.py --mode bench --n 800 > /tmp/benchnative2.log 2>&1
+
+### CMD (1)
+$ echo RC2=$?
+echo RC2=$?
+root@ubuntu:/tmp# echo RC2=$?
+RC2=0
+root@ubuntu:/tmp# 
+### CMD (1)
+$ grep -E 'model=|MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES' /tmp/benchnative2.log
+grep -E 'model=|MODEL_ONLY|PRE:|POST:|E2E|PIPE|RES' /tmp/bench native2.log
+model=yolo11n_detect_nashe_640x640_nv12 input=640x640 frames=3 src=1352x900
+  MODEL_ONLY: n=800 mean=2.992ms p50=2.958 p95=3.352 max=4.600 fps=334.3
+  PRE: n=800 mean=1.127ms p50=1.381 p95=1.620 max=1.829 fps=887.2
+  POST: n=800 mean=0.923ms p50=0.919 p95=0.960 max=1.287 fps=1082.9
+  E2E_SERIAL: n=800 mean=5.816ms p50=6.008 p95=6.429 max=7.294 fps=171.9
+  E2E_NV12: n=800 mean=4.496ms p50=4.460 p95=4.885 max=5.104 fps=222.4
+  PIPE2: frames=800 wall=4.128s fps=193.8 err=[]
+  PIPE3: frames=800 wall=3.980s fps=201.0
+RES rss_kb=127936 temps=[45.4, 47.6, 44.8, 45.6, 46.3]
+root@ubuntu:/tmp# 

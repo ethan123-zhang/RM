@@ -20,6 +20,7 @@ BOARD_SCRIPT = pathlib.Path(__file__).with_name('backup_collect.sh')
 BOARD_FILES = [
     'vision_ws_install.tgz',
     'board_logs.tgz',
+    'stage03_perf.tgz',
     'src_md5.txt',
     'board_state.txt',
     'md5sums.txt',

@@ -1,0 +1,66 @@
+
+### CMD (1)
+$ cd /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11
+cd /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ python3 ultralytics_yolo11.py --img-save-path /tmp/stage03_result_yolo11.jpg > /tmp/stage03_official.log 2>&1
+python3 ultralytics_yolo11.py --img-save-path /tmp/stage03_result_yolo11.jpg > /tmp/stage03_official.log 2>&1
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ echo RC=$?
+echo RC=$?
+RC=0
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ ls -l /tmp/stage03_result_yolo11.jpg
+ls -l /tmp/stage03_result_yolo11.jpg
+-rw-r--r-- 1 root root 420145 Dec 22 18:15 /tmp/stage03_result_yolo11.jpg
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ md5sum /tmp/stage03_result_yolo11.jpg
+md5sum /tmp/stage03_result_yolo11.jpg
+96ef1c236b543b39710ebdfeadf17d02  /tmp/stage03_result_yolo11.jpg
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ grep -o -E '"(MARCH|HBDK_VERSION|HORIZON_NN_VERSION|BUILDER_VERSION|INPUT_SHAPE|CORE_NUM|MODEL_PREFIX|COMPILE_MODE)": "[^"]*"' /tmp/stage03_official.log | head -10
+grep -o -E '"(MARCH|HBDK_VERSION|HORIZON_NN_VERSION|BUILDER_VERSION|INPUT_SHAPE|CORE_NUM|MODEL_PREFIX|COMPILE_MODE)": "[^"]*"' /tmp/stage03_official.log | head -10
+"BUILDER_VERSION": "3.3.11"
+"HBDK_VERSION": "4.1.17"
+"HORIZON_NN_VERSION": "2.1.9"
+"MARCH": "nash-e"
+"MODEL_PREFIX": "yolo11n_detect_nashe_640x640_nv12"
+"INPUT_SHAPE": "1x3x640x640"
+"COMPILE_MODE": "latency"
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ echo ---OE---
+echo ---OE---
+---OE---
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ find / -maxdepth 4 -name 'hb_mapper*' 2>/dev/null | head -5
+find / -maxdepth 4 -name 'hb_mapper*' 2>/dev/null | head -5
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ ls /opt/hobot/
+ls /opt/hobot/
+model
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ pip show HBMRuntime 2>/dev/null | head -3
+pip show HBMRuntime 2>/dev/null | head -3
+Name: HBMRuntime
+Version: 0.1.0
+Summary: Python wrapper for Horizon libucp/libdnn
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ echo ---
+echo ---
+---
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ ls /opt/hobot/model/s100/ | head -5
+ls /opt/hobot/model/s100/ | head -5
+basic
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
