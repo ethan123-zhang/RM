@@ -150,7 +150,8 @@ NODES=0
 4. **ROS 2 是 ros-base 级**：`ament_python` 包靠 colcon + setuptools 直接 build 通过，但这依赖上面那份 colcon；
    等网络恢复后应复核 apt 版 colcon 行为。
 5. 01.12（发射机构物理隔离签字）仍未做，阶段 02 的软件节点与执行机构无接口，但实验前仍应签字。
-6. 仓端 `main` 领先 `origin/main` 多个提交，**本轮未能 push**（校园网按纪律不开代理，`git push` 需热点 + Clash）。
+6. 仓库已推送：`origin` 自动重定向到 `ethan123-zhang/RM.git`；本轮三个提交后
+   `git rev-parse HEAD` 与 `git rev-parse origin/main` 同为 `f570460`。
 
 ## 6. 复现入口
 
