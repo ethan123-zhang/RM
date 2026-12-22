@@ -79,7 +79,8 @@ nmcli -t -f DEVICE,STATE dev  -> eth1:connected ; eth0:disconnected ; lo:unmanag
 | Nav2 | **未安装**（`nav2-bringup` 无匹配 deb） |
 | TogetheROS (tros) | **未安装**（无 `tros-*` deb） |
 
-→ **双节点 talker/listener 示例跑不了**：镜像自带的是 ros-base 级安装，官方 demo 包不在其中，且当前无网络可 apt 安装。
+→ **官方 talker/listener 示例跑不了**：镜像自带的是 ros-base 级安装，demo 包不在其中，且当前无网络可 apt 安装。
+→ 应对：用自写的最小 rclpy 双节点代替（结果见 §2.6），并在 [tools/s100_env/rclpy_selftest.py](../../../tools/s100_env/rclpy_selftest.py) 固化。
 
 ### 2.5 01.08 BPU 运行环境
 
