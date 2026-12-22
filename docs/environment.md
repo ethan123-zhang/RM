@@ -16,6 +16,32 @@
 | 小车电池 | 22.8V（6S） | 控制器直供；12V/5V 各一路降压 |
 | 遥控 | DT7 + 接收机 | 100000 8E1，s2 到底 = 硬急停 |
 
+### 1.1 RDK S100（RM 1V1 视觉计算平台，2026-12-22 起）
+
+> 依据：[RM_1V1_视觉系统开发计划.md](../RM_1V1_视觉系统开发计划.md) §1.1/阶段 01。
+> 首次执行记录与阻塞原因：[docs/experiments/2026-12-22-s100-env/README.md](experiments/2026-12-22-s100-env/README.md)。
+> **下表"官方默认"列来自厂商文档，不是实测值**；实测列留空即表示尚未验证。
+
+| 项 | 官方默认（待实测） | 实测 | 备注 |
+| :--- | :--- | :--- | :--- |
+| 型号 / 内存 / 存储 | RDK S100（具体 SKU 待看丝印） | 未测 | — |
+| 系统 | Ubuntu 22.04（S100 官方镜像） | 未测 | `cat /etc/os-release`、`cat /etc/version` |
+| ROS 2 | Humble | 未测 | `ls -d /opt/ros/*` |
+| 默认账号 | `sunrise`/`sunrise`；`root`/`root` | — | [官方 1.4 远程登录](https://developer.d-robotics.cc/rdk_s_doc/Quick_start/remote_login) |
+| eth1（外侧有线口） | 静态 `192.168.127.10/24`，网关 `192.168.127.1` | 未测 | PC 直连需设为同网段（手册示例 `192.168.127.100`） |
+| eth0 | DHCP | 未测 | 由路由器分配 |
+| 调试串口 | 921600 / 8N1，`root` 登录 | 未测 | 网络不通时的兜底 |
+| BPU | 目标类型 `nash-e`，板端运行时 `hbm_runtime`，模型 `.hbm`；转换用 OpenExplorer 镜像 `ai_toolchain_ubuntu_22_s100_*.tar` | 未测 | 与 RDK X5 的 `.bin`/hb_mapper 体系不同，勿混用 |
+| Wi-Fi 模组 | 未安装 | — | 01.10 等硬件 |
+
+板端环境一次采集（只读，覆盖计划 01.01/01.02/01.05–01.08）：
+
+```bash
+bash tools/s100_env/probe_s100_env.sh /tmp/s100_env.txt
+```
+
+接通判据：笔记本 `以太网` 有链路、`ping 192.168.127.10` 通、`ssh sunrise@192.168.127.10` 能登录。截至 2026-12-22，笔记本该网卡为 Media disconnected，**S100 尚未连接过**。
+
 ## 2. 系统镜像
 
 | 项 | 值 |
@@ -118,3 +144,5 @@ python _extract/extractor.py "相关文件/未加密可AI访问/<文档>.pdf" "_
 - [ ] Python 3 可用
 - [ ] 三份 PDF 的 SHA256 与上表一致
 - [x] 板端系统版本与镜像一致（2026-10-20：Ubuntu 22.04.5 / kernel 6.1.83）
+- [ ] S100 有线链路 + SSH 可达（2026-12-22 未接线，阻塞）
+- [ ] S100 板端版本填入 §1.1 实测列

@@ -5,6 +5,10 @@
 ## 1. 当前状态
 
 - 现在做什么、卡在哪、下一步：[PROGRESS.md](PROGRESS.md)（顶部区块，最新的在最前）。
+- **RM 1V1 视觉系统（2026-12-22 启动）**：开发依据 [RM_1V1_视觉系统开发计划.md](RM_1V1_视觉系统开发计划.md)（V0.2）；
+  阶段 01 首次执行 **0/4 可验收**——S100 从未与这台笔记本连过（以太网无链路、无地址记录），
+  已备 `tools/s100_env/probe_s100_env.sh` 与官方默认网络值。记录
+  [docs/experiments/2026-12-22-s100-env/README.md](docs/experiments/2026-12-22-s100-env/README.md)。
 - **云台电机方向（2026-12-15 现场定案）**：摩擦轮 ID1 目标 **−3000 rpm**、ID2 **+3000 rpm**（对转），
   拨弹盘 ID3 **+600 rpm**，pitch 达妙**不驱动**；按 KEY 三个大疆一起一直转、再按停。
   详见 [cboard_chassis/README.md](cboard_chassis/README.md)「方向记录」与
