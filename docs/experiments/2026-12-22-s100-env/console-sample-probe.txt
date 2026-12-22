@@ -1,0 +1,69 @@
+S100 串口执行 20261222-161736 COM27@921600
+== 探测 ==
+
+root@ubuntu:~# 
+### CMD
+$ head -40 /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/README.md
+head -40 /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/README.md
+# Ultralytics YOLO11 目标检测示例
+
+本示例基于 Ultralytics YOLO11 模型，通过 `HB_HBMRuntime` 接口完成图像的目标检测。支持图像预处理、推理、后处理（包含解码、置信度过滤、NMS）以及结果图像保存。
+
+## 环境依赖
+本样例无特殊环境需求，只需确保安装了pydev中的环境依赖即可。
+```bash
+pip install -r ../../requirements.txt
+```
+
+## 目录结构
+
+```text
+.
+├── ultralytics_yolo11.py                  # 主推理脚本
+└── README.md                   # 使用说明
+```
+
+## 参数说明
+
+
+| 参数名           | 说明                                                         | 默认值                                         |
+|------------------|--------------------------------------------------------------|------------------------------------------------|
+| `--model-path`    | 模型文件路径（.hbm 格式）                                    | `/opt/hobot/model/s100/basic/yolo11n_detect_nashe_640x640_nv12.hbm`        |
+| `--test-img`      | 输入测试图片路径                                             | `/app/res/assets/kite.jpg`                        |
+| `--label-file`    | 类别标签文件路径（每行一个类别名称）                         | `/app/res/labels/coco_classes.names`              |
+| `--img-save-path` | 检测结果图像保存路径                                         | `result.jpg`                                   |
+| `--priority`      | 模型调度优先级（0~255，数值越大优先级越高）                  | `0`                                            |
+| `--bpu-cores`     | 使用的 BPU 核心编号列表（如 `--bpu-cores 0 1`）             | `[0]`                                          |
+| `--nms-thres`     | 非极大值抑制（NMS）的 IoU 阈值                                | `0.45`                                         |
+| `--score-thres`   | 置信度过滤阈值（低于该值的目标将被过滤）                      | `0.25`                                         |
+
+
+## 快速运行
+- 运行模型
+    - 使用默认参数
+        ```bash
+        python ultralytics_yolo11.py
+        ```
+    - 指定参数运行
+root@ubuntu:~# 
+### CMD
+$ grep -n "add_argument" /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ultralytics_yolo11.py
+grep -n "add_argument" /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ultralytics_yolo11.py
+193:    parser.add_argument('--model-path', type=str,
+201:    parser.add_argument('--priority', type=int, default=0,
+203:    parser.add_argument('--bpu-cores', nargs='+', type=int, default=[0],
+205:    parser.add_argument('--test-img', type=str, default='/app/res/assets/kite.jpg',
+207:    parser.add_argument('--label-file', type=str,
+210:    parser.add_argument('--img-save-path', type=str, default='result.jpg',
+212:    parser.add_argument('--nms-thres', type=float, default=0.45,
+214:    parser.add_argument('--score-thres', type=float, default=0.25,
+root@ubuntu:~# 
+### CMD
+$ grep -n "imshow\|hbm\|SHOW\|DISPLAY" /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ultralytics_yolo11.py | head -8
+grep -n "imshow\|hbm\|SHOW\|DISPLAY" /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ultralytics_yolo11.py | head -8
+21:import hbm_runtime
+52:        self.model = hbm_runtime.HB_HBMRuntime(opt.model_path)
+194:                        default='/opt/hobot/model/s100/basic/yolo11n_detect_nashe_640x640_nv12.hbm',
+223:                  "rdk_s100/ultralytics_YOLO/yolo11n_detect_nashe_640x640_nv12.hbm")
+224:        opt.model_path = 'yolo11n_detect_nashe_640x640_nv12.hbm'
+root@ubuntu:~# 

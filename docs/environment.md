@@ -37,11 +37,11 @@
 | 调试串口 | **COM27 / 921600 8N1** 可用；`COM28` 无响应 | 串口会丢字符，批量采集需分块 |
 | 板端时钟 | **慢约 17.3 h**（2026-12-21 22:55 vs 主机 16:12），`RTC time 1970-01-01` | 无 NTP；阶段 02 起先校时 |
 | Python | **3.10.12**；pip 22.0.2；venv 可用 | numpy 1.26.4 / opencv-python 4.11.0.86 |
-| 编译工具 | gcc/g++ **11.4.0**、cmake **3.22.1**、make **4.3**、git **2.34.1**；**ninja 未装** | — |
-| ROS 2 | **Humble**，183 包 / 190 deb；**无 demo_nodes_cpp、无 Nav2、无 tros** | 需 `source /opt/ros/humble/setup.bash`（默认未 source） |
+| 编译工具 | gcc/g++ **11.4.0**、cmake **3.22.1**、make **4.3**、git **2.34.1**；**ninja 未装**；C++ 编译运行实测通过（`CXX_OK 6`） | — |
+| ROS 2 | **Humble**，183 包 / 190 deb，**双节点 pub/sub 实测通过**（自写最小 rclpy，3 s 收 30 条）；**无 demo_nodes_cpp、无 Nav2、无 tros** | 需 `source /opt/ros/humble/setup.bash`（默认未 source） |
 | BPU 运行时 | **`hbm_runtime`（HBMRuntime 0.1.0，UCP 3.7.3）** 可导入 | 目标类型 `nash-e`，模型 `.hbm` |
 | BPU 模型 | `/opt/hobot/model/s100/basic/` **20 个 `.hbm`**（yolov8_640、yolo11n_detect_nashe、yolo11n_pose…） | 转换用 OpenExplorer 镜像 `ai_toolchain_ubuntu_22_s100_*.tar` |
-| 官方示例 | `/app/pydev_demo/`（含 `02_detection_sample/{01_ultralytics_yolov5x,02_ultralytics_yolo11}`）、`/app/Can`、`/app/multimedia_samples` | **示例未执行**（01.08 未验收） |
+| 官方示例 | **已跑通** `/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11`（YOLO11 检测，`EXIT=0`，结果图 1352×900 / 420 KB）；模型 `nash-e`、HBDK 4.1.17、HORIZON_NN 2.1.9 | 其余示例（分类/姿态/分割）未跑 |
 | CAN | **无 `can*` 网卡**（只有 eth0/eth1/lo） | 阶段 07 需查设备树/overlay |
 | 板端用户 | `/home/root`、`/home/sunrise` | — |
 

@@ -1,9 +1,9 @@
 # 2026-12-22 阶段 01：RDK S100 开发环境（串口实测）
 
 > 依据：[RM_1V1_视觉系统开发计划.md](../../../RM_1V1_视觉系统开发计划.md) 阶段 01（P0）。
-> 结论：**板端可达（USB-C 调试串口，921600），系统/工具链/ROS 2/BPU 运行环境已核实**；
-> **有线网络未接通（无网线）**，SSH 与 VS Code Remote-SSH 无法验证；ROS 2 双节点示例与 BPU 官方示例**尚未执行**，
-> 因此阶段 01 验收仍未达成（详见 §3）。原始串口记录见同目录 `console-*.txt`。
+> 结论：**板端可达（USB-C 调试串口，921600）。系统、工具链、ROS 2 双节点通信、C++ 编译、官方 BPU 示例全部跑通**；
+> **唯一未达成的是有线网络/SSH**（没插网线）。阶段 01 四条验收：**3 条通过、1 条阻塞**（详见 §3）。
+> 原始串口记录见同目录 `console-*.txt`。
 
 ## 1. 访问方式（本次实际用到的）
 
@@ -16,7 +16,11 @@
 | 未使用 | 以太网、Wi-Fi、USB RNDIS | `ip -br a` 只有 `lo/eth0/eth1` |
 
 > 串口在高波特率下**会丢字符**：早期一次性长写入导致命令被截断（出现 `-bash: lc: command not found`、
-> `resize: unknown character 0x62`）。最终改为**分 8 字节、每条命令单独等空闲**，结果稳定；`console-slow*.txt` 即修正后的记录。
+> `resize: unknown character 0x62`）。两轮修正后的口径：
+> ①按 8 字节分块 + 每条命令等输出空闲（`console-slow*.txt`）；
+> ②**等提示符而不是等空闲**，并校验回显（`console-bpu-run.txt` 起）。第 ①版仍出现过一次 `cd` 被吃掉
+> （rclpy 测试静默 3 s，被误判为结束），第 ②版才稳定。
+> 结论：**串口只适合取证与救急，正式开发必须走网线/SSH**。
 
 ## 2. 实测结果（可直接抄进环境说明）
 
@@ -86,9 +90,22 @@ nmcli -t -f DEVICE,STATE dev  -> eth1:connected ; eth0:disconnected ; lo:unmanag
 | 板端组件 | `hobot-dnn 4.0.3`、`hobot-camera 4.0.3`、`hobot-multimedia 4.0.3`、`hobot-models-basic 4.0.6`、`hobot-miniboot 4.0.3` 等 17 个 `hobot-*` 包 |
 | 模型 | `/opt/hobot/model/s100/basic/` 共 **20 个 `.hbm`**，含 `yolov8_640x640_nv12.hbm`、`yolo11n_detect_nashe_640x640_nv12.hbm`、`yolo11n_pose_nashe_640x640_nv12.hbm`、`yolov3_darknet53_416x416_nv12.hbm`、`mobilenetv2_224x224_nv12.hbm`、`deeplabv3plus…` 等 |
 | 示例 | `/app/pydev_demo/`（01_classification、**02_detection_sample/{01_ultralytics_yolov5x, 02_ultralytics_yolo11}**、04_pose…）、`/app/model/basic`、`/app/Can`、`/app/multimedia_samples` |
-| 示例执行 | **未执行**（需要写输出/日志，超出本次"只读"授权） |
+| 示例执行 | **已跑通**：`02_ultralytics_yolo11` 官方示例，`EXIT=0`，结果图 `/tmp/result_yolo11.jpg`（1352×900，420,145 B，md5 `96ef1c236b543b39710ebdfeadf17d02`） |
 
-### 2.6 其他现场发现
+模型描述（由运行日志给出）：`MARCH=nash-e`、`HBDK 4.1.17`、`BUILDER 3.3.11`、`HORIZON_NN 2.1.9`、输出 7 个 head、`CORE_NUM 1`、输入 `1x3x640x640 nv12`。
+
+### 2.6 01.07 / 01.08 运行验收（2026-12-22 16:20 起）
+
+| 测试 | 实际结果 | 证据 |
+|---|---|---|
+| ROS 2 双节点（最小 rclpy，发布/订阅 `probe_topic`） | **PASS**：3 s 收到 **30** 条，`RECEIVED 30 ['hello-1', 'hello-2', 'hello-3']`、`SELF_TEST PASS` | `console-rclpy-run.txt` |
+| C++ 基础程序 | **PASS**：板上 `g++ -O2` 编译并运行 → `CXX_OK 6` | `console-cxx-run.txt` |
+| 官方 BPU 目标检测示例 | **PASS**：`ultralytics_yolo11.py` `EXIT=0`，`[Saved] Result saved to: /tmp/result_yolo11.jpg` | `console-bpu-run.txt` |
+
+说明：镜像里**没有 `demo_nodes_cpp`**，所以 01.07 用自写的等价最小节点验证（两个节点、话题、类型 `std_msgs/String`、`MultiThreadedExecutor`），
+这不是"官方 demo"，但足以证明 rclpy + DDS + 执行器在本机可用。脚本经 base64 分块上传并校验 md5（`eec0b91c9675b8f349e86877b80be64f`，1001 B）。
+
+### 2.7 其他现场发现
 
 | 项 | 实测 | 影响 |
 |---|---|---|
@@ -108,22 +125,24 @@ nmcli -t -f DEVICE,STATE dev  -> eth1:connected ; eth0:disconnected ; lo:unmanag
 | 01.04 | **进行中** | 主机 `remote-ssh 0.128.0` 已装 | 无 IP 可填，未建连接 | 需 01.03 |
 | 01.05 | **已验证完成** | Python/pip/venv/关键库 | §2.3 | pip 为系统 pip，装包需 `--break-system-packages` 或 venv |
 | 01.06 | **已验证完成** | gcc/g++/cmake/make/git/ninja | §2.3 | ninja 未装（可选） |
-| 01.07 | **部分完成** | Humble 安装与包数、rclpy 导入 | 183 包 / rclpy OK | **缺 demo_nodes_cpp**，双节点示例未跑 |
-| 01.08 | **部分完成** | runtime、模型、示例目录核实 | §2.5 | **官方示例未执行**，不能算验收 |
+| 01.07 | **已验证完成** | Humble 183 包 + 自写最小 rclpy 双节点通信 | 3 s 收到 30 条，`SELF_TEST PASS` | 官方 demo 包缺失，用自写节点代替（记录在 §2.6） |
+| 01.08 | **已验证完成** | 官方 YOLO11 检测示例跑通 | `EXIT=0`，结果图 1352×900 / 420 KB | 只验证单张图推理；性能与稳定性属阶段 03 |
 | 01.09 | **进行中** | 仓库与 origin 已在 | `git remote -v` | 当前分支 `codex/car-local-obstacle-avoidance`，`main` 落后 |
 | 01.10 | **等待硬件** | 确认无 `wlan0` | `ip -br a` | 驱动包在，缺模组 |
 | 01.11 | **已验证完成** | 板端 + 主机侧版本汇总 | §2 + `docs/environment.md` §1.1 | 板端时钟错位需记录在案 |
 | 01.12 | **待人工确认** | 已列清单（§5） | 未签 | AI 不接触实体发射机构 |
 
 **阶段 01 验收（原文）**：有线网络与 SSH 稳定；Python/C++ 基础程序、ROS 2 示例和 BPU 官方示例正常运行；形成可复现的环境说明。
-→ 当前 **0.5/4**：环境说明已成型；网络/SSH 未通；三件"程序/示例"都还没真正执行。
+→ 当前 **3/4**：Python/C++ 基础程序、ROS 2 双节点、BPU 官方示例均跑通；环境说明已成文（`docs/environment.md` §1.1）；
+**只有"有线网络与 SSH 稳定"未达成**（没插网线），01.02–01.04 因此仍阻塞。
 
 ## 4. 本次暴露、需要后续处理的问题
 
 1. **板端时钟慢 17 小时、RTC 停在 1970**：串口登录下无 NTP。任何带时间戳的实验记录会错位，阶段 02 起必须先校时并写进启动检查。
 2. **无常驻 CAN 接口**：S100 默认没有 `can0`。阶段 07 的 07.01 要从"硬件接口资料 + 设备树/overlay"入手，不能假设 `ip link` 里有 CAN。
 3. **ROS 2 是 ros-base 级安装**：没有 demo、没有 Nav2、没有 tros。阶段 02 的工作空间要自带最小示例；Nav2 需先解决离线安装来源。
-4. **串口 921600 会丢字符**：不能拿它当可靠的数据通道；批量采集必须分块 + 逐条等空闲。也说明**正式开发必须走网线/SSH**。
+4. **串口 921600 会丢字符**：不能拿它当可靠的数据通道。两版修法（分块 + 等空闲 → 等提示符 + 回显校验）都试过，
+   第 2 版才稳定；即便如此也只适合取证与救急，**正式开发必须走网线/SSH**。
 5. **空闲负载 4.02 / 2 个登录会话**：性能测量（阶段 08）前要确认没有桌面/示例在跑。
 
 ## 5. 待人工确认：视觉实验与发射机构物理隔离（01.12）
@@ -138,15 +157,18 @@ nmcli -t -f DEVICE,STATE dev  -> eth1:connected ; eth0:disconnected ; lo:unmanag
 
 > 现状：S100 放在台架上，仅 USB-C 串口连着笔记本，未接云台/底盘/CAN/相机 —— 与"视觉实验阶段禁用发射"的方向一致，但仍需人工签字确认。
 
-## 6. 下一步（需一次授权：允许在板端写临时文件并运行示例）
+## 6. 下一步
 
-1. **P0 收尾**：板端 `date` 校时（人工确认时间源）→ 跑 01.07 的最小 rclpy 双节点（脚本放 `/tmp`）→ 跑 `/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11` 的官方 BPU 示例（01.08）→ 阶段 01 验收转绿。
-2. **网络**：插网线后 PC 设 `192.168.127.100/24`（计划 §6.1.6，需人工操作/授权），再验 SSH 与 Remote-SSH（01.02–01.04）。
-3. **不等网络也能做**：01.12 签字 + 阶段 02 规范（工作空间、包划分、参数/日志、Git 分支）。
+1. **网络（唯一的 P0 阻塞项）**：S100 eth1 ↔ 笔记本网线；PC 设 `192.168.127.100/24`（计划 §6.1.6，需人工操作/授权）→
+   `ping 192.168.127.10` → `ssh sunrise@192.168.127.10` → 01.02/01.03/01.04 验收 → 跑 `tools/s100_env/probe_s100_env.sh` 复核同口径。
+2. **板端校时**：现在慢 17.3 h、RTC 1970；联网后先 `timedatectl`/NTP，再进阶段 02（否则时间戳全错）。
+3. **01.12 签字**：见 §5；用户 2026-12-22 明确"现在还确认不了"，保持 P0 待办，不当作已完成。
+4. **阶段 02**：规范已定稿（[决策稿](../../decisions/2026-12-22-vision-workspace-and-conventions.md)），等工作空间可落地时按 §3 验收。
 
 ## 7. 回滚方式
 
-- 板端：本次只执行了只读命令，**未改任何配置、未装包、未写文件**；无需回滚。
+- 板端：只在 `/tmp` 写入了 3 个文件（`pp.py`、`hello.cpp`、`hello`、`result_yolo11.jpg`、`yolo11_run.log`），
+  **未改任何系统配置、未装包、未动服务**；需要时 `rm -f /tmp/pp.* /tmp/pp.b64 /tmp/hello* /tmp/result_yolo11.jpg /tmp/yolo11_run.log`。
 - 主机：`_probe/s100_serial/` 为临时脚本（已 gitignore）；仓库内只新增文档与采集脚本。
 - 采集脚本：`tools/s100_env/probe_s100_env.sh` 可在 SSH 通后一次补齐同口径证据。
 

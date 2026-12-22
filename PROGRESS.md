@@ -2,8 +2,9 @@
 
 > 唯一“现在进行时”。每次会话结束更新；历史细节放 `docs/issues/` 与 `docs/decisions/`。
 > 最后更新：2026-12-22（**RM 1V1 视觉系统计划启动 + 阶段 01 串口实测**：S100 走 USB-C 调试串口
-> （COM27/921600）打通，Ubuntu 22.04.5 / 4.0.3-Beta / A78AE×6 / 9.3 GiB / ROS Humble 183 包 /
-> hbm_runtime 0.1.0 / 20 个 `.hbm` 已核实；**以太网未插线**，SSH 与两件示例仍待执行。
+> （COM27/921600）打通，Ubuntu 22.04.5 / 4.0.3-Beta / A78AE×6 / 9.3 GiB / ROS Humble 183 包已核实；
+> **rclpy 双节点、C++ 编译、官方 YOLO11 BPU 示例全部跑通**，阶段验收 3/4；
+> **以太网未插线**，SSH 与 01.02–01.04 仍阻塞。
 > 记录：[2026-12-22-s100-env](docs/experiments/2026-12-22-s100-env/README.md)）
 > 上一轮：2026-12-01 深夜（**GUI+相机"周期性停顿"被推翻 + 两场演示**：三路证据证明仿真连续，
 > 真实是 RTF 0.467 的慢放；新增 `tools/measure_rtf.py` 与 `camera_rate` 参数，演示档 **0.531**；
@@ -43,14 +44,20 @@
 > - **ROS 2**：`/opt/ros/humble`，**183 包 / 190 deb**，rclpy 可导入；**无 demo_nodes_cpp、无 Nav2、无 tros**；
 >   默认不 source（`ROS_DISTRO` 为空）。
 > - **BPU**：`hbm_runtime`（HBMRuntime 0.1.0，UCP 3.7.3）可导入；`/opt/hobot/model/s100/basic` **20 个 `.hbm`**；
->   `/app/pydev_demo/02_detection_sample/{01_ultralytics_yolov5x,02_ultralytics_yolo11}` 就位，**示例未执行**。
+>   **官方 YOLO11 检测示例已跑通**（`EXIT=0`，结果图 1352×900 / 420 KB，md5 `96ef1c23…`；
+>   模型 `nash-e`、HBDK 4.1.17、HORIZON_NN 2.1.9）。
+> - **运行验收**：自写最小 rclpy 双节点 3 s 收 **30 条** `SELF_TEST PASS`；板上 `g++` 编 C++ → `CXX_OK 6`。
+>   镜像无 `demo_nodes_cpp`，用等价自写节点代替（已注明不算官方 demo）。
 > - **网络**：eth1 静态 `192.168.127.10/24` 已配置但 **`operstate=down`（没插网线）**，eth0 down，
 >   **无 `wlan0`**（`hobot-wifi` 驱动在、模组没装）→ 01.02/01.03/01.04 照旧阻塞。
 > - **新发现**：板端**时钟慢 17.3 h、RTC 停在 1970**（无 NTP）；**无 `can*` 网卡**（阶段 07 要先查设备树/overlay）；
 >   无 `/dev/video*`；ROS 2 是 ros-base 级安装（阶段 02 要自带最小示例，Nav2 需先定离线来源）。
-> - **01.12 未签**：清单在记录 §5；当前 S100 只在台架上接串口，未接云台/底盘/CAN/相机。
-> - **下一步**：①授权板端写 `/tmp` 后跑"rclpy 双节点 + 官方 BPU 示例"补齐 01.07/01.08；
->   ②插网线 + PC 静态 `192.168.127.100/24` 打通 SSH（计划 §6.1.6 需人工/授权）；③01.12 签字 + 阶段 02 规范。
+> - **阶段 02 规范已定稿**：[docs/decisions/2026-12-22-vision-workspace-and-conventions.md](docs/decisions/2026-12-22-vision-workspace-and-conventions.md)
+>   （4 个包、yaml 单一来源、日志口径、先测量再决定线程/C++、只读诊断边界）。
+> - **01.12 未签**：用户当日明确"现在还确认不了"，保持 P0 待办；S100 当前只在台架上接串口，未接云台/底盘/CAN/相机。
+> - **下一步（唯一 P0 阻塞）**：S100 eth1 ↔ 笔记本网线 + PC 静态 `192.168.127.100/24`（计划 §6.1.6，需人工）
+>   → `ssh sunrise@192.168.127.10` → 01.02–01.04 → 板端校时（现慢 17.3 h）→ 阶段 02 落地。
+> - **仓库**：已把 `main` 快进到本轮提交并切回 main（领先 `origin/main` 90 个提交）。
 > - **未推送**：`git ls-remote` 报 `schannel: SEC_E_NO_CREDENTIALS`，且当前校园网按纪律不开代理。
 
 > **🆕 2026-12-01 深夜 GUI+相机性能复核与两场演示**（本轮）：交接

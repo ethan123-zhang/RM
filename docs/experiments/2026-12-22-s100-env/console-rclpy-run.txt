@@ -1,0 +1,32 @@
+S100 串口执行 20261222-161956 COM27@921600
+== 探测 ==
+
+root@ubuntu:~# 
+### CMD
+$ timeout 40 bash -lc 'source /opt/ros/humble/setup.bash; python3 /tmp/pp.py' 2>&1 | tail -12
+timeout 40 bash -lc 'source /opt/ros/humble/setup.bash; python3 /tmp/pp.py' 2>&1 | tail -12
+7
+### CMD
+$ cd /app/pydev_demo/02_detection_sample/02_ultralytics_yolo11
+pydev_demo/02_detection_sample/02_ultralytics_yolo11
+
+### CMD
+$ timeout 180 python3 ultralytics_yolo11.py --img-save-path /tmp/result_yolo11.jpg > /tmp/yolo11_run.log 2>&1; echo EXIT=$?
+timeout 180 python3 ultralytics_yolo11.py --img-save-path /tmp/result_yolo11.jpg > /tmp/yolo11_run.log 2>&1; echo EXIT=$?resize: unknown character 0x63, exiting.
+RECEIVED 30 ['hello-1', 'hello-2', 'hello-3']
+SELF_TEST PASS
+root@ubuntu:~# p/pydev_demo/02_detection_sample/02_ultralytics_yolo11
+-bash: p/pydev_demo/02_detection_sample/02_ultralytics_yolo11: No such file or directory
+root@ubuntu:~# timeout 180 python3 ultralytics_yolo11.py --img-save-path /tmp/result_yolo11.jpg > /tmp/yolo11_run.log 2>&1; echo EXIT=$?
+EXIT=2
+root@ubuntu:~# 
+### CMD
+$ tail -20 /tmp/yolo11_run.log
+tail -20 /tmp/yolo11_run.log
+python3: can't open file '/root/ultralytics_yolo11.py': [Errno 2] No such file or directory
+root@ubuntu:~# 
+### CMD
+$ ls -l /tmp/result_yolo11.jpg
+ls -l /tmp/result_yolo11.jpg
+ls: cannot access '/tmp/result_yolo11.jpg': No such file or directory
+root@ubuntu:~# 

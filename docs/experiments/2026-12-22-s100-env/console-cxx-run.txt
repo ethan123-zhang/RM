@@ -1,0 +1,32 @@
+S100 串口执行 20261222-162047 COM27@921600
+== 探测 ==
+
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (attempt 1)
+$ rm -f /tmp/hello.b64 /tmp/hello.cpp /tmp/hello
+rm -f /tmp/hello.b64 /tmp/hello.cpp /tmp/hello
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (attempt 1)
+$ printf '%s' 'I2luY2x1ZGUgPGNzdGRpbz4KaW50IG1haW4oKSB7IHByaW50ZigiQ1hY' >> /tmp/hello.b64
+printf '%s' 'I2luY2x1ZGUgPGNzdGRpbz4KaW50IG1haW4oKSB7IHByaW50ZigiQ1hY' >> /tmp/hello.b64
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (attempt 1)
+$ printf '%s' 'X09LICVkXG4iLCA2KTsgcmV0dXJuIDA7IH0K' >> /tmp/hello.b64
+printf '%s' 'X09LICVkXG4iLCA2KTsgcmV0dXJuIDA7IH0K' >> /tmp/hello.b64
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (attempt 1)
+$ base64 -d /tmp/hello.b64 > /tmp/hello.cpp; md5sum /tmp/hello.cpp
+base64 -d /tmp/hello.b64 > /tmp/hello.cpp; md5sum /tmp/hello.cpp
+f35b70a08ee7fa592db4cd480bbf69bd  /tmp/hello.cpp
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (attempt 1)
+$ g++ -O2 -o /tmp/hello /tmp/hello.cpp && /tmp/hello
+g++ -O2 -o /tmp/hello /tmp/hello.cpp && /tmp/hello
+CXX_OK 6
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (attempt 1)
+$ md5sum /tmp/result_yolo11.jpg; file /tmp/result_yolo11.jpg
+md5sum /tmp/result_yolo11.jpg; file /tmp/result_yolo11.jpg
+96ef1c236b543b39710ebdfeadf17d02  /tmp/result_yolo11.jpg
+/tmp/result_yolo11.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 1352x900, components 3
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
