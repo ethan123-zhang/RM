@@ -1,7 +1,12 @@
 # 项目进度
 
 > 唯一“现在进行时”。每次会话结束更新；历史细节放 `docs/issues/` 与 `docs/decisions/`。
-> 最后更新：2026-12-22（**阶段 03 BPU 通用模型部署首次执行：YOLO11n 640 跑到 150 帧达标线**：
+> 最后更新：2026-12-22（**模型侧：SZURPVision 开源装甲板/符模型验通，BPU 转换准备就绪，卡 OE 3.10.0 镜像**：
+> 装甲板 V8 ONNX 在 `装甲板.mp4` 全片 1684 帧 **100% 帧有检出**（2.45 个/帧）、6 个工程视频抽样
+> **误分类 0**、CPU **22.5 ms/帧**；能量机关 800 帧命中率 83.9%。已产出 fp32 ONNX（原图内部是 fp16）
+> + 94 帧校准集，等 10.9 GiB OE 镜像即可转 `.hbm`。记录
+> [2026-12-22-nndeployment-models-and-bpu-prep](docs/handoffs/2026-12-22-nndeployment-models-and-bpu-prep.md)）
+> 上一轮：2026-12-22（**阶段 03 BPU 通用模型部署首次执行：YOLO11n 640 跑到 150 帧达标线**：
 > 官方模型单流端到端 **6.27 ms / 159.6 FPS**（1440×1080、800 帧），两线程流水线 **190.6 FPS**，
 > NV12 直供 **218.5 FPS**；同条件官方样例 109.7 FPS（1.46×）。精简后处理与官方 3 图逐框一致，
 > 10 min 稳定性 PASS（116,349 帧，最小窗 193.1 FPS，RSS +1.1 MB）。证据
@@ -39,6 +44,26 @@
 > 2026-11-29 下午（GUI 演示验收：clear/spin_track 各一局，无代码改动）
 
 ## 当前接续（优先于下方 2026-11-26 的历史状态）
+
+> **🆕 2026-12-22 模型侧 · SZURPVision 装甲板/符 ONNX 验通 + BPU 转换准备（本轮）**：
+> 素材 `E:\RM\_downloads\NNdeployment\`（`_downloads/` 已在 `.gitignore`，不入库），交接
+> [docs/handoffs/2026-12-22-nndeployment-models-and-bpu-prep.md](docs/handoffs/2026-12-22-nndeployment-models-and-bpu-prep.md)，
+> 工具 [tools/nndeployment/](tools/nndeployment/README.md)。
+> - **模型**：装甲板 V8 ONNX `1×3×480×640 → 21×6300`（6.43 MB）、符 `18×6300`（11.68 MB）；
+>   另有 3 个 OpenVINO IR 未验（本机无 OpenVINO、S100 也用不到；V5 只有 IR 没有 ONNX）。
+> - **验通**：`装甲板.mp4` 1684 帧 **100% 命中**、2.45 个/帧（infantry3/4 + hero，颜色全 blue）、
+>   22.5 ms/帧（ONNX CPU，44 FPS）；符 800 帧 83.9% 命中、1.35 个/帧；6 个工程视频各抽 12 帧
+>   **engineer/red 20/20，误分类 0**。20 张抽帧图（装甲板 10/10、符 7/10 有检出）。
+> - **契约**：按上游 C++ 后处理逐行复现（letterbox 124 填充 / IoU NMS 0.2 / 符中心距 NMS 100 px / 越界丢弃 /
+>   `(x-pad)/scale` 逆变换），关键点落在灯条上，与 README 声明的误识别率一致。
+> - **BPU 准备**：装甲板 ONNX 内部是 fp16（首尾 `Cast`），已去掉转 fp32（对拍 max 0.34 / 张量 658，属 fp16
+>   舍入量级），符原位 diff=0；校准集 94 帧。转换参数可复用板上官方 yolo11n 样例
+>   （`nash-e` / `INPUT_TYPE_TRAIN=rgb` / `data_scale 1/255` / `1×3×480×640`）。
+> - **阻塞**：x86 OE **3.10.0** CPU 镜像 `ai_toolchain_ubuntu_22_s100_s600_cpu_v3.10.0.tar`（10.9 GiB）
+>   主机没有；DSH 终端网络白名单全禁（`archive.d-robotics.cc` 也 403）→ 需用户手动下到
+>   `E:\RM\_downloads\oe\`。Docker Desktop 已装（29.6.2）未启动。
+> - **下一步**：镜像到位 → `docker load` → `hb_mapper` 出两个 `.hbm` → 板端（COM27）用 `hbm_runtime`
+>   对拍 20 张测试图的 ONNX 结果并测延迟；INT8 关键点误差 >2–3 px 则输出改 fp16 或 head-cut。
 
 > **🆕 2026-12-22 阶段 03 首次执行 · YOLO11n 跑到 150 帧（本轮）**：
 > 计划 03.01–03.07，记录
