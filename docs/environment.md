@@ -19,20 +19,31 @@
 ### 1.1 RDK S100（RM 1V1 视觉计算平台，2026-12-22 起）
 
 > 依据：[RM_1V1_视觉系统开发计划.md](../RM_1V1_视觉系统开发计划.md) §1.1/阶段 01。
-> 首次执行记录与阻塞原因：[docs/experiments/2026-12-22-s100-env/README.md](experiments/2026-12-22-s100-env/README.md)。
-> **下表"官方默认"列来自厂商文档，不是实测值**；实测列留空即表示尚未验证。
+> 实测记录（2026-12-22，USB-C 调试串口）：[docs/experiments/2026-12-22-s100-env/README.md](experiments/2026-12-22-s100-env/README.md)。
+> "实测"列写"未测"的，表示该项仍需接线/联网后才能核实，**不要按官方默认值当结论用**。
 
-| 项 | 官方默认（待实测） | 实测 | 备注 |
-| :--- | :--- | :--- | :--- |
-| 型号 / 内存 / 存储 | RDK S100（具体 SKU 待看丝印） | 未测 | — |
-| 系统 | Ubuntu 22.04（S100 官方镜像） | 未测 | `cat /etc/os-release`、`cat /etc/version` |
-| ROS 2 | Humble | 未测 | `ls -d /opt/ros/*` |
-| 默认账号 | `sunrise`/`sunrise`；`root`/`root` | — | [官方 1.4 远程登录](https://developer.d-robotics.cc/rdk_s_doc/Quick_start/remote_login) |
-| eth1（外侧有线口） | 静态 `192.168.127.10/24`，网关 `192.168.127.1` | 未测 | PC 直连需设为同网段（手册示例 `192.168.127.100`） |
-| eth0 | DHCP | 未测 | 由路由器分配 |
-| 调试串口 | 921600 / 8N1，`root` 登录 | 未测 | 网络不通时的兜底 |
-| BPU | 目标类型 `nash-e`，板端运行时 `hbm_runtime`，模型 `.hbm`；转换用 OpenExplorer 镜像 `ai_toolchain_ubuntu_22_s100_*.tar` | 未测 | 与 RDK X5 的 `.bin`/hb_mapper 体系不同，勿混用 |
-| Wi-Fi 模组 | 未安装 | — | 01.10 等硬件 |
+| 项 | 实测值（2026-12-22） | 官方默认 / 说明 |
+| :--- | :--- | :--- |
+| 板卡 | **RDK S100 V1P0**，Board Id `0x6A86` | 丝印待与实物核对 |
+| 系统 | **Ubuntu 22.04.5 LTS**，`/etc/version` = **4.0.3-Beta** | — |
+| 内核 | **6.1.112-rt43-DR-4.0.3**，`PREEMPT_RT`，aarch64 | 实时内核 |
+| CPU / 内存 / 存储 | **Cortex-A78AE ×6**；**9.3 GiB** 无 swap；eMMC **45 G（可用 35 G）** | — |
+| 主机名 | `ubuntu` | — |
+| 默认账号 | —（串口直开 root shell，未用密码） | `sunrise`/`sunrise`、`root`/`root`；[官方 1.4 远程登录](https://developer.d-robotics.cc/rdk_s_doc/Quick_start/remote_login) |
+| eth1（外侧有线口） | 地址 **`192.168.127.10/24`** 已配置；**链路 down（未插网线）** | 静态；PC 直连设同网段（手册示例 `192.168.127.100`） |
+| eth0 | **down**，无地址 | DHCP |
+| eth2/eth3 | 未在本机出现 | 万兆口（S100 部分型号） |
+| 无线 | **无 `wlan0`**（`hobot-wifi 4.0.3` 已装，模组未装） | 01.10 等硬件 |
+| 调试串口 | **COM27 / 921600 8N1** 可用；`COM28` 无响应 | 串口会丢字符，批量采集需分块 |
+| 板端时钟 | **慢约 17.3 h**（2026-12-21 22:55 vs 主机 16:12），`RTC time 1970-01-01` | 无 NTP；阶段 02 起先校时 |
+| Python | **3.10.12**；pip 22.0.2；venv 可用 | numpy 1.26.4 / opencv-python 4.11.0.86 |
+| 编译工具 | gcc/g++ **11.4.0**、cmake **3.22.1**、make **4.3**、git **2.34.1**；**ninja 未装** | — |
+| ROS 2 | **Humble**，183 包 / 190 deb；**无 demo_nodes_cpp、无 Nav2、无 tros** | 需 `source /opt/ros/humble/setup.bash`（默认未 source） |
+| BPU 运行时 | **`hbm_runtime`（HBMRuntime 0.1.0，UCP 3.7.3）** 可导入 | 目标类型 `nash-e`，模型 `.hbm` |
+| BPU 模型 | `/opt/hobot/model/s100/basic/` **20 个 `.hbm`**（yolov8_640、yolo11n_detect_nashe、yolo11n_pose…） | 转换用 OpenExplorer 镜像 `ai_toolchain_ubuntu_22_s100_*.tar` |
+| 官方示例 | `/app/pydev_demo/`（含 `02_detection_sample/{01_ultralytics_yolov5x,02_ultralytics_yolo11}`）、`/app/Can`、`/app/multimedia_samples` | **示例未执行**（01.08 未验收） |
+| CAN | **无 `can*` 网卡**（只有 eth0/eth1/lo） | 阶段 07 需查设备树/overlay |
+| 板端用户 | `/home/root`、`/home/sunrise` | — |
 
 板端环境一次采集（只读，覆盖计划 01.01/01.02/01.05–01.08）：
 
@@ -40,7 +51,8 @@
 bash tools/s100_env/probe_s100_env.sh /tmp/s100_env.txt
 ```
 
-接通判据：笔记本 `以太网` 有链路、`ping 192.168.127.10` 通、`ssh sunrise@192.168.127.10` 能登录。截至 2026-12-22，笔记本该网卡为 Media disconnected，**S100 尚未连接过**。
+接通判据：笔记本 `以太网` 有链路、`ping 192.168.127.10` 通、`ssh sunrise@192.168.127.10` 能登录。
+截至 2026-12-22：板端 eth1 `operstate=down`（未插网线），主机以太网 `Media disconnected`，**SSH 尚未建立过**；串口是当前唯一通道。
 
 ## 2. 系统镜像
 
@@ -144,5 +156,6 @@ python _extract/extractor.py "相关文件/未加密可AI访问/<文档>.pdf" "_
 - [ ] Python 3 可用
 - [ ] 三份 PDF 的 SHA256 与上表一致
 - [x] 板端系统版本与镜像一致（2026-10-20：Ubuntu 22.04.5 / kernel 6.1.83）
-- [ ] S100 有线链路 + SSH 可达（2026-12-22 未接线，阻塞）
-- [ ] S100 板端版本填入 §1.1 实测列
+- [ ] S100 有线链路 + SSH 可达（2026-12-22 未插网线，阻塞）
+- [x] S100 串口可达（2026-12-22：COM27 / 921600，root shell）
+- [x] S100 板端版本填入 §1.1 实测列（2026-12-22）

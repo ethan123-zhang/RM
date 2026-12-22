@@ -1,0 +1,81 @@
+S100 串口慢速采集2 20261222-161159 COM27@921600
+== 探测 ==
+
+root@ubuntu:~# 
+### demo-share
+$ ls /opt/ros/humble/share | grep -c demo
+ls /opt/ros/humble/share | grep -c demo
+0
+root@ubuntu:~# 
+### demo-pkg2
+$ bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg list' | grep -c demo
+bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg list' | grep -c demo
+7
+### demo-list
+$ ls /opt/ros/humble/share | grep demo | head -5
+ros/humble/share | grep demo | head -5
+0
+root@ubuntu:~# /ros/humble/share | grep demo | head -5
+-bash: /ros/humble/share: No such file or directory
+root@ubuntu:~# 
+### net-ip
+$ ip -br a
+ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             DOWN           
+eth1             DOWN           192.168.127.10/24 
+root@ubuntu:~# 
+### net-route
+$ ip route
+ip route
+169.254.0.0/16 dev eth1 scope link metric 1000 linkdown 
+192.168.127.0/24 dev eth1 proto kernel scope link src 192.168.127.10 metric 100 linkdown 
+root@ubuntu:~# 
+### eth-link
+$ cat /sys/class/net/eth1/operstate /sys/class/net/eth0/operstate
+cat /sys/class/net/eth1/operstate /sys/class/net/eth0/operstate
+down
+down
+root@ubuntu:~# 
+### hostname
+$ cat /etc/hostname
+cat /etc/hostname
+ubuntu
+root@ubuntu:~# 
+### clock
+$ date; timedatectl | head -4
+date; timedatectl | head -4
+Mon Dec 21 22:55:05 CST 2026
+               Local time: Mon 2026-12-21 22:55:05 CST
+           Universal time: Mon 2026-12-21 14:55:05 UTC
+                 RTC time: Thu 1970-01-01 00:27:12
+                Time zone: Asia/Shanghai (CST, +0800)
+root@ubuntu:~# 
+### app-model
+$ ls /app/model | head -6
+ls /app/model | head -6
+basic
+root@ubuntu:~# 
+### app-pydev
+$ ls /app/pydev_demo | head -8
+ls /app/pydev_demo | head -8
+01_classification_sample
+02_detection_sample
+03_instance_segmentation_sample
+04_pose_sample
+05_open_instance_seg_sample
+06_lane_detection_sample
+07_speech_sample
+08_OCR_sample
+root@ubuntu:~# 
+### app-can
+$ ls /app/Can | head -6
+ls /app/Can | head -6
+can_get
+can_multi_ch
+can_send
+root@ubuntu:~# 
+### dpkg-demo
+$ dpkg -l | grep -i demo-nodes | head -3
+dpkg -l | grep -i demo-nodes | head -3
+root@ubuntu:~# 

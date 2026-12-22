@@ -1,0 +1,28 @@
+S100 串口慢速采集3 20261222-161241 COM27@921600
+== 探测 ==
+
+root@ubuntu:~# 
+### det-dir
+$ ls /app/pydev_demo/02_detection_sample
+ls /app/pydev_demo/02_detection_sample
+01_ultralytics_yolov5x  02_ultralytics_yolo11
+root@ubuntu:~# 
+### models
+$ ls /opt/hobot/model/s100/basic | wc -l
+ls /opt/hobot/model/s100/basic | wc -l
+20
+root@ubuntu:~# 
+### models-head
+$ ls /opt/hobot/model/s100/basic | head -6
+ls /opt/hobot/model/s100/basic | head -6
+cn_PP-OCRv3_det_infer-deploy_640x640_nv12.hbm
+cn_PP-OCRv3_rec_infer-deploy_48x320_rgb.hbm
+deeplabv3plus_dilation1248_1024x2048_nv12.hbm
+fcos_efficientnetb0_512x512_nv12.hbm
+lanenet256x512.hbm
+mobilenetv2_224x224_nv12.hbm
+root@ubuntu:~# 
+### ros-cmds
+$ bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg executables' | head -5
+bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg executables' | head -5
+7

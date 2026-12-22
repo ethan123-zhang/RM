@@ -1,0 +1,109 @@
+S100 串口慢速采集 20261222-161052 COM27@921600
+== 探测 ==
+
+root@ubuntu:~# 
+### lscpu
+$ lscpu | head -12
+lscpu | head -12
+Architecture:                         aarch64
+CPU op-mode(s):                       32-bit, 64-bit
+Byte Order:                           Little Endian
+CPU(s):                               6
+On-line CPU(s) list:                  0-5
+Vendor ID:                            ARM
+Model name:                           Cortex-A78AE
+Model:                                2
+Thread(s) per core:                   1
+Core(s) per cluster:                  6
+Socket(s):                            -
+Cluster(s):                           1
+root@ubuntu:~# 
+### npkg
+$ bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg list | wc -l'
+bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg list | wc -l'
+7
+### demo
+$ bash -lc 'source /opt/ros/humble/setup.bash; ros2 pkg prefix demo_nodes_cpp'
+resize: unknown character 0x62, exiting.
+ /opt/ros/humble/setup.bash; ros2 pkg prefix demo_nodes_cpp'
+183
+root@ubuntu:~# lc 'source /opt/ros/humble/setup.bash; ros2 pkg prefix demo_nodes_cpp'
+-bash: lc: command not found
+root@ubuntu:~# 
+### rosdeb-n
+$ dpkg -l | grep -c '^ii  ros-humble'
+dpkg -l | grep -c '^ii  ros-humble'
+190
+root@ubuntu:~# 
+### rosdeb-head
+$ dpkg -l | grep '^ii  ros-humble' | head -6
+dpkg -l | grep '^ii  ros-humble' | head -6
+ii  ros-humble-action-msgs                            1.2.2-1jammy.20250719.085324                         arm64        Messages and service definitions common among all ROS actions.
+ii  ros-humble-actionlib-msgs                         4.9.0-1jammy.20250719.084524                         arm64        A package containing some message definitions used in the implementation of ROS 1 actions.
+ii  ros-humble-ament-cmake                            1.3.12-1jammy.20250701.015401                        arm64        The entry point package for the ament buildsystem in CMake.
+ii  ros-humble-ament-cmake-auto                       1.3.12-1jammy.20250701.015926                        arm64        The auto-magic functions for ease to use of the ament buildsystem in CMake.
+ii  ros-humble-ament-cmake-copyright                  0.12.14-1jammy.20250719.000118                       arm64        The CMake API for ament_copyright to check every source file contains copyright reference.
+ii  ros-humble-ament-cmake-core                       1.3.12-1jammy.20250701.005458                        arm64        The core of the ament buildsystem in CMake.
+root@ubuntu:~# 
+### nav2-tros
+$ dpkg -l | grep -E 'nav2-bringup|^ii  tros' | head -6
+dpkg -l | grep -E 'nav2-bringup|^ii  tros' | head -6
+root@ubuntu:~# 
+### pip-key
+$ pip3 list | grep -iE 'numpy|opencv|torch|onnx|hbm'
+pip3 list | grep -iE 'numpy|opencv|torch|onnx|hbm'
+HBMRuntime            0.1.0
+numpy                 1.26.4
+opencv-python         4.11.0.86
+root@ubuntu:~# 
+### hbm-dir
+$ ls /usr/local/lib/python3.10/dist-packages | grep -i hbm
+ls /usr/local/lib/python3.10/dist-packages | grep -i hbm
+hbm_runtime
+hbmruntime-0.1.0.dist-info
+root@ubuntu:~# 
+### hbm-files
+$ find /opt /usr/share /app /home -maxdepth 5 -name '*.hbm' | head -8
+find /opt /usr/share /app /home -maxdepth 5 -name '*.hbm' | head -8
+/opt/hobot/model/s100/basic/yolo11n_pose_nashe_640x640_nv12.hbm
+/opt/hobot/model/s100/basic/yolov3_darknet53_416x416_nv12.hbm
+/opt/hobot/model/s100/basic/yolov2_darknet19_608x608_nv12.hbm
+/opt/hobot/model/s100/basic/fcos_efficientnetb0_512x512_nv12.hbm
+/opt/hobot/model/s100/basic/yolo11n_detect_nashe_640x640_nv12.hbm
+/opt/hobot/model/s100/basic/mobilenetv2_224x224_nv12.hbm
+/opt/hobot/model/s100/basic/deeplabv3plus_dilation1248_1024x2048_nv12.hbm
+/opt/hobot/model/s100/basic/yolov8_640x640_nv12.hbm
+root@ubuntu:~# 
+### app
+$ ls /app
+ls /app
+40pin_samples   communication_demo  multimedia_samples  timesync_demo
+Can             ipcbox_sample       pydev_demo          tuning_tool
+cdev_demo       model               pyhbipchal_sample
+chip_base_test  multimedia_demo     res
+root@ubuntu:~# 
+### can-net
+$ ls /sys/class/net
+ls /sys/class/net
+eth0  eth1  lo
+root@ubuntu:~# 
+### can-dmesg
+$ dmesg | grep -i can | tail -3
+dmesg | grep -i can | tail -3
+[    3.307282] pci_bus 0000:03: bus scan returning with max=07
+[    3.307290] pci_bus 0000:02: bus scan returning with max=07
+[    3.307294] pci_bus 0000:01: bus scan returning with max=07
+root@ubuntu:~# 
+### video
+$ ls /dev/video* /dev/ttyUSB* | head -6
+ls /dev/video* /dev/ttyUSB* | head -6
+ls: cannot access '/dev/video*': No such file or directory
+ls: cannot access '/dev/ttyUSB*': No such file or directory
+root@ubuntu:~# 
+### nmcli
+$ nmcli -t -f DEVICE,STATE dev
+nmcli -t -f DEVICE,STATE dev
+eth1:connected
+eth0:disconnected
+lo:unmanaged
+root@ubuntu:~# 
