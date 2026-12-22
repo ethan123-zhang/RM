@@ -166,3 +166,7 @@ source install/setup.bash && ros2 launch vision_bringup vision_stack.launch.py
 python3 src/vision/vision_perception/test/test_stats.py      # 2 tests OK
 python3 src/vision/vision_diagnostics/test/test_health.py    # 1 test OK
 ```
+
+本地备份（收工前拉取，不入库）：`_backups/s100/2026-12-22-stage02/`，含
+`vision_ws_install.tgz`、`board_logs.tgz`、`board_state.txt`、`src_md5.txt`、colcon 引导包与
+`manifest.md`（板端源码 ↔ 仓库 35 文件 0 差异；拉回后已用板端 md5 复核）。

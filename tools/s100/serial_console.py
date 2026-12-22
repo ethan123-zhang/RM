@@ -176,9 +176,13 @@ class Console:
             print(tail[-200:])
         raise RuntimeError(f'文件重传失败: {remote_path}')
 
-    def get(self, remote_path, local_path, max_bytes=200000):
+    def get(self, remote_path, local_path, max_bytes=4_000_000):
         out = self.run(f'wc -c < {remote_path}', verify_echo=False)
-        size = int(out.strip().splitlines()[-1])
+        size = next(
+            (int(line.strip()) for line in out.splitlines() if line.strip().isdigit()),
+            -1)
+        if size < 0:
+            raise RuntimeError(f'取文件失败：{remote_path} 不存在或不可读\n{out[-200:]}')
         if size > max_bytes:
             raise RuntimeError(f'{remote_path} 太大（{size} B），请直接在板上 tar 后取')
         text = self.run(

@@ -15,6 +15,8 @@
 # ---- 本地实验素材（不入库）----
 _probe/
 _downloads/
+# 板端备份（colcon 引导包、install 树、板端日志），见 tools/s100/README.md §4
+_backups/
 
 # ---- 板端部署包与采集产物（可重新生成）----
 x5_odin/odin_deploy.zip

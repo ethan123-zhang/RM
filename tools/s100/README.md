@@ -55,3 +55,21 @@ py -3.12 serial_console.py exec "mkdir -p /usr/local/lib/python3.10/dist-package
   "tar -xzf /tmp/colcon-bin.tgz -C /usr/local/bin --strip-components=2" `
   "chmod +x /usr/local/bin/colcon" "colcon --help | head -3"
 ```
+
+## 4. 板端产物备份到本地
+
+板上做过的安装/构建/运行结果，收工前拉一份到本地：
+
+```powershell
+py -3.12 backup_s100.py --port COM27 --slug stage02
+# 默认落盘 _backups/s100/<YYYY-MM-DD>-<slug>/（_backups/ 在 .gitignore，本地留档）
+```
+
+内容：`vision_ws_install.tgz`（板端 install 树）、`board_logs.tgz`（`~/.ros/log` 与 /tmp 运行日志）、
+`board_state.txt`（系统/ROS/colcon 快照）、`src_md5.txt`（板端源码逐文件 md5）、板端 colcon 引导包、
+`manifest.md`（大小/md5/恢复步骤/源码一致性）。拉回后用板端 `md5sums.txt` 复核一遍；
+`manifest.md` 里会写"板端 `vision/` ↔ 仓库 `vision/`"的逐文件比对结果——源码唯一来源仍是 git，
+备份只用于取证与快速还原。
+
+板端收集脚本是 `backup_collect.sh`（上传到 `/tmp` 执行，只打包不改系统），产物留在
+`/tmp/s100_backup/`，断线后可只重跑拉取。

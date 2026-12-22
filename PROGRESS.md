@@ -61,6 +61,9 @@
 >   并行可开 03（BPU 通用模型）与 07.01–07.04（CAN 只读资料）。
 > - **已推送**：`origin` 自动重定向到 `ethan123-zhang/RM.git`；本轮 `534e8dc` / `498fe4b` / `f570460`
 >   及文档更正已同步，`git rev-parse HEAD` 与 `origin/main` 一致。
+> - **本地备份**（用户要求）：`_backups/s100/2026-12-22-stage02/`（gitignore）——板端 install 树、
+>   `~/.ros/log` 与 /tmp 运行日志、系统/ROS/colcon 快照、板端源码 md5（与仓库 35 文件 0 差异）、
+>   colcon 引导包；入口 `tools/s100/backup_s100.py`，manifest 含恢复步骤。
 
 > **🆕 2026-12-22 RM 1V1 视觉系统计划启动 · 阶段 01 串口实测（本轮）**：
 > 依据 [RM_1V1_视觉系统开发计划.md](RM_1V1_视觉系统开发计划.md)（V0.2），记录

@@ -14,6 +14,9 @@
   板端原无 colcon，用 WSL Jazzy 纯 Python colcon 0.21.3 临时引导到 `/usr/local`（网络恢复后换 apt），
   并先校时（原慢 17.3 h）。规范见 [决策稿](docs/decisions/2026-12-22-vision-workspace-and-conventions.md)，
   证据 [docs/experiments/2026-12-22-stage02-ros-workspace/](docs/experiments/2026-12-22-stage02-ros-workspace/README.md)。
+  **板端产物必须留本地备份**（2026-12-22 用户要求）：每次在 S100 上装/建/跑完，
+  `py -3.12 tools/s100/backup_s100.py --slug <主题>` → `_backups/s100/<日期>-<主题>/`（不入库）；
+  源码唯一来源仍是仓库 `vision/`，备份含 install 树、板端日志、colcon 引导包与 md5/一致性清单。
 - **云台电机方向（2026-12-15 现场定案）**：摩擦轮 ID1 目标 **−3000 rpm**、ID2 **+3000 rpm**（对转），
   拨弹盘 ID3 **+600 rpm**，pitch 达妙**不驱动**；按 KEY 三个大疆一起一直转、再按停。
   详见 [cboard_chassis/README.md](cboard_chassis/README.md)「方向记录」与
