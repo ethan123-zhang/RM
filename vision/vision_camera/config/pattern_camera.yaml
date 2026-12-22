@@ -1,0 +1,6 @@
+vision_pattern_camera:
+  ros__parameters:
+    width: 320
+    height: 240
+    fps: 5.0
+    frame_id: vision_camera_bench

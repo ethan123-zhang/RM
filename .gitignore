@@ -45,6 +45,11 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# ---- ROS 2 工作空间构建产物（板上 ~/vision_ws 或本地 colcon 生成）----
+vision/build/
+vision/install/
+vision/log/
 # .vscode 整体忽略，但保留团队共用的任务配置（编译/下载）
 .vscode/*
 !.vscode/tasks.json

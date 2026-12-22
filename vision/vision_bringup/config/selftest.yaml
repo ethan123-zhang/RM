@@ -1,0 +1,7 @@
+vision_selftest:
+  ros__parameters:
+    pub_rate_hz: 2.0
+    sink_delay_ms: 150
+    executor: multi
+    callback_group: reentrant
+    report_period_s: 2.0

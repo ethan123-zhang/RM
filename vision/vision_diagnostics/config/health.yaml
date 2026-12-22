@@ -1,0 +1,7 @@
+vision_health:
+  ros__parameters:
+    period_s: 2.0
+    thermal_path: /sys/class/thermal/thermal_zone0/temp
+    load_warn: 4.0
+    temp_warn_c: 75.0
+    disk_warn_percent: 90.0
