@@ -59,7 +59,8 @@
 >   阶段 08 测性能前先把桌面关掉重测基线。
 > - **下一步**：插网线 → SSH（`sunrise@192.168.127.10`）→ NTP 校时 / apt 换回 colcon / VS Code Remote；
 >   并行可开 03（BPU 通用模型）与 07.01–07.04（CAN 只读资料）。
-> - **已推送**：`origin` 自动重定向到 `ethan123-zhang/RM.git`，`main` = `f570460`，与 `origin/main` 一致。
+> - **已推送**：`origin` 自动重定向到 `ethan123-zhang/RM.git`；本轮 `534e8dc` / `498fe4b` / `f570460`
+>   及文档更正已同步，`git rev-parse HEAD` 与 `origin/main` 一致。
 
 > **🆕 2026-12-22 RM 1V1 视觉系统计划启动 · 阶段 01 串口实测（本轮）**：
 > 依据 [RM_1V1_视觉系统开发计划.md](RM_1V1_视觉系统开发计划.md)（V0.2），记录

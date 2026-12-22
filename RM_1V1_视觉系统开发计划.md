@@ -129,7 +129,7 @@ flowchart TD
 | 02.04 | 建立日志管理 | P1 | **已验证完成**：`~/.ros/log/<时间戳>/launch.log` + 节点日志含 `params:` 行，可反查运行与参数 |
 | 02.05 | 使用通用示例验证 ROS 2 多线程机制 | P1 | **已验证完成**：自带 `vision_selftest`；multi+reentrant `max_concurrent=2`，single 为 1 |
 | 02.06 | 建立统一启动方式 | P2 | **已验证完成**：`ros2 launch vision_bringup vision_stack.launch.py` 起 3 节点，SIGINT 后残留进程 0 |
-| 02.07 | 制定 Git 分支及团队协作规范 | P1 | **已验证完成**：规范沿用 `docs/conventions.md`；仓库在 `main`，2026-12-22 已推送（HEAD = `origin/main` = `f570460`） |
+| 02.07 | 制定 Git 分支及团队协作规范 | P1 | **已验证完成**：规范沿用 `docs/conventions.md`；仓库在 `main`，2026-12-22 已推送且 HEAD 与 `origin/main` 一致 |
 
 **规范文件：** [docs/decisions/2026-12-22-vision-workspace-and-conventions.md](docs/decisions/2026-12-22-vision-workspace-and-conventions.md)（2026-12-22 定稿）。
 
