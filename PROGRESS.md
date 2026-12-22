@@ -1,7 +1,12 @@
 # 项目进度
 
 > 唯一“现在进行时”。每次会话结束更新；历史细节放 `docs/issues/` 与 `docs/decisions/`。
-> 最后更新：2026-12-22（**RM 1V1 视觉系统计划启动 + 阶段 01 串口实测**：S100 走 USB-C 调试串口
+> 最后更新：2026-12-22（**阶段 02 ROS 2 工作空间板端验收通过**：`vision/` 四包在 S100 上
+> `colcon build` 4 包 7.4 s / 0 错误，统一 launch 起 3 节点、SIGINT 后 0 僵尸，改 yaml fps 5→10
+> 实测 5.001→10.008 Hz，日志目录与节点 params 行可反查，多线程自检 multi=2 / single=1；
+> 板端原无 colcon 且无网，用 WSL Jazzy 纯 Python 版临时引导；先校时修掉慢 17.3 h。
+> 证据 [2026-12-22-stage02-ros-workspace](docs/experiments/2026-12-22-stage02-ros-workspace/README.md)）
+> 上一轮：2026-12-22（**RM 1V1 视觉系统计划启动 + 阶段 01 串口实测**：S100 走 USB-C 调试串口
 > （COM27/921600）打通，Ubuntu 22.04.5 / 4.0.3-Beta / A78AE×6 / 9.3 GiB / ROS Humble 183 包已核实；
 > **rclpy 双节点、C++ 编译、官方 YOLO11 BPU 示例全部跑通**，阶段验收 3/4；
 > **以太网未插线**，SSH 与 01.02–01.04 仍阻塞。
@@ -29,6 +34,31 @@
 > 2026-11-29 下午（GUI 演示验收：clear/spin_track 各一局，无代码改动）
 
 ## 当前接续（优先于下方 2026-11-26 的历史状态）
+
+> **🆕 2026-12-22 阶段 02 首次执行 · ROS 2 工作空间板端四项验收通过（本轮）**：
+> 代码 [vision/](vision/README.md)，工具 [tools/s100/](tools/s100/README.md)，
+> 记录 [docs/experiments/2026-12-22-stage02-ros-workspace/](docs/experiments/2026-12-22-stage02-ros-workspace/README.md)。
+> - **先校时**：板端原慢 17.3 h、RTC 停 1970；`date -s` + `hwclock -w` 后 RTC=系统，诊断项 `rtc_skew_s=0.0`。
+> - **colcon 引导**：镜像无 colcon、apt/pip 都要网；从本机 WSL Ubuntu-24.04（ROS 2 Jazzy）打包纯 Python
+>   colcon 0.21.3（163 KB tar.gz）经串口上行，解到 `/usr/local/lib/python3.10/dist-packages`；`compileall` 通过，
+>   `colcon build` 可用。**临时方案**，网络恢复后换 `apt install python3-colcon-common-extensions` 并删掉这份。
+> - **四包**：`vision_bringup`（launch + 多线程自检）、`vision_camera`（合成图案图源，阶段 05 换 MVS）、
+>   `vision_perception`（图像统计，cv2）、`vision_diagnostics`（只读健康：负载/内存/温度/磁盘/RTC 偏差）；
+>   每包 `config/<节点>.yaml` 单一来源，`vision/README.md` 记接口与边界（无执行机构话题）。
+> - **验收四条**：① `colcon build --symlink-install` 4 包 7.4 s、0 错误、`ros2 pkg list` 4 包；
+>   ② `ros2 launch vision_bringup vision_stack.launch.py` 起 3 节点，SIGINT 后 `ZOMBIES=0`/`NODES=0`；
+>   ③ yaml `fps` 5→10 后 `ros2 topic hz` 5.001→10.008 Hz（改回 5 复原）；④ `~/.ros/log/<时间戳>/launch.log`
+>   + 节点日志 `params:` 行可反查时间与参数；单测 2+1 条在板端 OK。
+> - **真 bug**：`vision_health` 首启即死——Humble `DiagnosticStatus.level` 是 `byte`，Python 侧要 `bytes`，
+>   已改为常量映射（`LEVEL_VALUES`）。
+> - **串口工具**：`tools/s100/serial_console.py`（prompt 级执行 + 分块 base64 两步上传 + md5）、
+>   `vision_deploy.py`（整包 9 KB / 35 文件）。**不要**用 `base64 -d` 直读 tty（4 KB 截断）；
+>   不要 `bash -lc`（profile 终端程序抢字符）。163 KB 上行约 9 s（端到端 ≈18 KB/s）。
+> - **仍阻塞**：01.02–01.04 以太网/SSH（eth1 未插线）、01.10 Wi-Fi 模组、01.12 安全隔离签字；
+>   阶段 04/05 等相机/镜头。板端 `load average≈4.5` 而 CPU 占用低（GNOME 桌面 + I/O wait），
+>   阶段 08 测性能前先把桌面关掉重测基线。
+> - **下一步**：插网线 → SSH（`sunrise@192.168.127.10`）→ NTP 校时 / apt 换回 colcon / VS Code Remote；
+>   并行可开 03（BPU 通用模型）与 07.01–07.04（CAN 只读资料）。**本轮未能 push**（校园网不开代理）。
 
 > **🆕 2026-12-22 RM 1V1 视觉系统计划启动 · 阶段 01 串口实测（本轮）**：
 > 依据 [RM_1V1_视觉系统开发计划.md](RM_1V1_视觉系统开发计划.md)（V0.2），记录

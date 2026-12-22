@@ -7,9 +7,13 @@
 - 现在做什么、卡在哪、下一步：[PROGRESS.md](PROGRESS.md)（顶部区块，最新的在最前）。
 - **RM 1V1 视觉系统（2026-12-22 启动）**：开发依据 [RM_1V1_视觉系统开发计划.md](RM_1V1_视觉系统开发计划.md)（V0.2）；
   阶段 01 已用 **USB-C 调试串口（COM27/921600）**打通板端：Ubuntu 22.04.5 / 4.0.3-Beta / A78AE×6 /
-  ROS Humble 183 包 / `hbm_runtime` 0.1.0 均实测；**rclpy 双节点、C++ 编译、官方 YOLO11 BPU 示例已跑通**（验收 3/4）；
-  **以太网未插线**，SSH 与 01.02–01.04 仍阻塞。阶段 02 规范见 [决策稿](docs/decisions/2026-12-22-vision-workspace-and-conventions.md)。记录
-  [docs/experiments/2026-12-22-s100-env/README.md](docs/experiments/2026-12-22-s100-env/README.md)。
+  ROS Humble 183 包 / `hbm_runtime` 0.1.0 均实测；rclpy 双节点、C++、官方 YOLO11 BPU 示例跑通；
+  **以太网未插线**，SSH 与 01.02–01.04 仍阻塞。记录 [docs/experiments/2026-12-22-s100-env/README.md](docs/experiments/2026-12-22-s100-env/README.md)。
+  **阶段 02 已板端验收通过**：`vision/` 四包（bringup/camera/perception/diagnostics）在 `~/vision_ws`
+  `colcon build` 4 包 7.4 s、统一 launch 起停干净、yaml 改值生效、日志可反查、多线程自检 2/1 对照；
+  板端原无 colcon，用 WSL Jazzy 纯 Python colcon 0.21.3 临时引导到 `/usr/local`（网络恢复后换 apt），
+  并先校时（原慢 17.3 h）。规范见 [决策稿](docs/decisions/2026-12-22-vision-workspace-and-conventions.md)，
+  证据 [docs/experiments/2026-12-22-stage02-ros-workspace/](docs/experiments/2026-12-22-stage02-ros-workspace/README.md)。
 - **云台电机方向（2026-12-15 现场定案）**：摩擦轮 ID1 目标 **−3000 rpm**、ID2 **+3000 rpm**（对转），
   拨弹盘 ID3 **+600 rpm**，pitch 达妙**不驱动**；按 KEY 三个大疆一起一直转、再按停。
   详见 [cboard_chassis/README.md](cboard_chassis/README.md)「方向记录」与

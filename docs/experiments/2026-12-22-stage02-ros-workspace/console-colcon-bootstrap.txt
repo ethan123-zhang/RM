@@ -1,0 +1,65 @@
+
+### CMD (1)
+$ date -s "2026-12-22 17:09:00"; date -Is
+date -s "2026-12-22 17:09:00"; date -Is
+Tue Dec 22 17:09:00 CST 2026
+2026-12-22T17:09:00+08:00
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ hwclock -w 2>&1 | head -2; cat /sys/class/rtc/rtc0/since_epoch 2>/dev/null; date +%s
+hwclock -w 2>&1 | head -2; cat /sys/class/rtc/rtc0/since_epoch 2>/dev/null; date +%s
+1797930541
+1797930541
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ mkdir -p /usr/local/lib/python3.10/dist-packages
+mkdir -p /usr/local/lib/python3.10/dist-packages
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ tar -xzf /tmp/colcon-jazzy.tgz -C /usr/local/lib/python3.10/dist-packages && echo TAR_COLCON_OK
+tar -xzf /tmp/colcon-jazzy.tgz -C /usr/local/lib/python3.10/dist-packages && echo TAR_COLCON_OK
+TAR_COLCON_OK
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ tar -tzf /tmp/colcon-bin.tgz
+tar -tzf /tmp/colcon-bin.tgz
+usr/bin/colcon
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ tar -xzf /tmp/colcon-bin.tgz -C /usr/local/bin --strip-components=2 && chmod +x /usr/local/bin/colcon && ls -l /usr/local/bin/colcon
+tar -xzf /tmp/colcon-bin.tgz -C /usr/local/bin --strip-components=2 && chmod +x /usr/local/bin/colcon && ls -l /usr/local/bin/colcon
+-rwxr-xr-x 1 root root 971 Sep 18 00:52 /usr/local/bin/colcon
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ python3 -m compileall -q /usr/local/lib/python3.10/dist-packages/colcon_core && echo COMPILE_CORE_OK
+python3 -m compileall -q /usr/local/lib/python3.10/dist-packages/colcon_core && echo COMPILE_CORE_OK
+COMPILE_CORE_OK
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ python3 -c 'import packaging, pkg_resources; print("deps", packaging.__version__)' 2>&1 | tail -2
+python3 -c 'import packaging, pkg_resources; print("deps", packaging.__version__)' 2>&1 | tail -2
+<string>:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+deps 25.0
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ python3 -c 'import catkin_pkg; print("catkin_pkg ok")' 2>&1 | tail -1
+python3 -c 'import catkin_pkg; print("catkin_pkg ok")' 2>&1 | tail -1
+catkin_pkg ok
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ colcon --help 2>&1 | head -8
+colcon --help 2>&1 | head -8
+usage: colcon [-h] [--log-base LOG_BASE] [--log-level LOG_LEVEL]
+              {build,graph,info,list,metadata,test,test-result} ...
+
+options:
+  -h, --help            show this help message and exit
+  --log-base LOG_BASE   The base path for all log directories (default:
+                        `./log`, to disable: `/dev/null`)
+  --log-level LOG_LEVEL
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 
+### CMD (1)
+$ python3 -c 'import colcon_core; print(colcon_core.__file__)' 2>&1 | tail -2
+python3 -c 'import colcon_core; print(colcon_core.__file__)' 2>&1 | tail -2
+/usr/local/lib/python3.10/dist-packages/colcon_core/__init__.py
+root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# 

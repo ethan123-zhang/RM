@@ -38,6 +38,7 @@
 | 板端时钟 | **慢约 17.3 h**（2026-12-21 22:55 vs 主机 16:12），`RTC time 1970-01-01` | 无 NTP；阶段 02 起先校时 |
 | Python | **3.10.12**；pip 22.0.2；venv 可用 | numpy 1.26.4 / opencv-python 4.11.0.86 |
 | 编译工具 | gcc/g++ **11.4.0**、cmake **3.22.1**、make **4.3**、git **2.34.1**；**ninja 未装**；C++ 编译运行实测通过（`CXX_OK 6`） | — |
+| colcon | 镜像**原无** colcon；2026-12-22 阶段 02 用 WSL Jazzy 的纯 Python colcon 0.21.3 临时引导到 `/usr/local`（`colcon build` 已验证） | 网络恢复后改回 `apt install python3-colcon-common-extensions`，见实验记录 |
 | ROS 2 | **Humble**，183 包 / 190 deb，**双节点 pub/sub 实测通过**（自写最小 rclpy，3 s 收 30 条）；**无 demo_nodes_cpp、无 Nav2、无 tros** | 需 `source /opt/ros/humble/setup.bash`（默认未 source） |
 | BPU 运行时 | **`hbm_runtime`（HBMRuntime 0.1.0，UCP 3.7.3）** 可导入 | 目标类型 `nash-e`，模型 `.hbm` |
 | BPU 模型 | `/opt/hobot/model/s100/basic/` **20 个 `.hbm`**（yolov8_640、yolo11n_detect_nashe、yolo11n_pose…） | 转换用 OpenExplorer 镜像 `ai_toolchain_ubuntu_22_s100_*.tar` |

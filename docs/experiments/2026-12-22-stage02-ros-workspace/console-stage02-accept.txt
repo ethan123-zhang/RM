@@ -1,0 +1,80 @@
+
+### CMD (1)
+$ date -Is; uptime; free -h | head -2
+date -Is; uptime; free -h | head -2
+2026-12-22T17:17:20+08:00
+ 17:17:20 up  1:31,  2 users,  load average: 4.58, 4.36, 4.04
+               total        used        free      shared  buff/cache   available
+Mem:           9.3Gi       1.5Gi       5.8Gi        36Mi       1.9Gi       7.6Gi
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ colcon --version 2>&1 | head -2
+colcon --version 2>&1 | head -2
+usage: colcon [-h] [--log-base LOG_BASE] [--log-level LOG_LEVEL]
+              {build,graph,info,list,metadata,test,test-result} ...
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd ~/vision_ws && source /opt/ros/humble/setup.bash && colcon build --symlink-install 2>&1 | tail -3
+cd ~/vision_ws && source /opt/ros/humble/setup.bash && colcon build --symlink-install 2>&1 | tail -3
+Finished <<< vision_bringup [2.92s]
+
+Summary: 4 packages finished [7.36s]
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd ~/vision_ws && source install/setup.bash && ros2 pkg list | grep '^vision' | sort
+cd ~/vision_ws && source install/setup.bash && ros2 pkg list | grep '^vision' | sort
+vision_bringup
+vision_camera
+vision_diagnostics
+vision_perception
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd ~/vision_ws && source install/setup.bash && python3 src/vision/vision_perception/test/test_stats.py 2>&1 | tail -3
+cd ~/vision_ws && source install/setup.bash && python3 src/vision/vision_perception/test/test_stats.py 2>&1 | tail -3
+Ran 2 tests in 0.003s
+
+OK
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd ~/vision_ws && source install/setup.bash && python3 src/vision/vision_diagnostics/test/test_health.py 2>&1 | tail -3
+cd ~/vision_ws && source install/setup.bash && python3  src/vision/vision_diagnostics/test/test_health.py 2>&1 | tail -3
+Ran 1 test in 0.000s
+
+OK
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup vision_stack.launch.py > /tmp/stack_final.log 2>&1 & sleep 9; grep 'params:' /tmp/stack_final.log; timeout 6 stdbuf -oL ros2 topic hz /vision/camera/image_raw 2>&1 | head -3; pkill -INT -f 'ros2 launch vision_bringup'; sleep 6; echo ZOMBIES=$(ps -ef | grep vision_ | grep -v grep | wc -l); echo NODES=$(timeout 5 ros2 node list | wc -l)
+cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup vision_stack.launch.py > /tmp/stack_final.log 2>&1 & sleep 9; grep 'params:' /tmp/stack_final.log; timeout 6 stdbuf -oL ros2 topic hz /vision/camera/image_raw 2>&1 | head -3; pkill -INT -f 'ros2 launch vision_bringup'; sleep 6; echo ZOMBIES=$(ps -ef | grep vision_ | grep -v grep | wc -l); echo NODES=$(timeout 5 ros2 node list | wc -l)
+[1] 8346
+[vision_health-3] [INFO] [1797931055.835557575] [vision_health]: params: period_s=2.0 thermal_path=/sys/class/thermal/thermal_zone0/temp load_warn=4.0 temp_warn_c=75.0 disk_warn_percent=90.0
+[vision_pattern_camera-1] [INFO] [1797931055.941901750] [vision_pattern_camera]: params: width=320 height=240 fps=5.0 frame_id=vision_camera_bench
+[vision_image_stats-2] [INFO] [1797931056.036428150] [vision_image_stats]: params: canny_low=60 canny_high=160 downscale=2
+average rate: 5.001
+	min: 0.199s max: 0.201s std dev: 0.00047s window: 7
+average rate: 5.000
+[1]+  Done                    cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup vision_stack.launch.py > /tmp/stack_final.log 2>&1
+ZOMBIES=0
+NODES=0
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup selftest.launch.py > /tmp/selftest_final.log 2>&1 & sleep 6; grep 'max_concurrent' /tmp/selftest_final.log | tail -1; pkill -INT -f 'ros2 launch vision_bringup'; sleep 4; echo ZOMBIES2=$(ps -ef | grep vision_ | grep -v grep | wc -l)
+cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup selftest.launch.py > /tmp/selftest_final.log 2>&1 & sleep 6; grep 'max_concurrent' /tmp/selftest_final.log | tail -1; pkill -INT -f 'ro s2 launch vision_bringup'; sleep 4; echo ZOMBIES2=$(ps -ef | grep vision_ | grep  -v grep | wc -l)
+[1] 8439
+[vision_selftest-1] [INFO] [1797931081.164612700] [vision_selftest]: executor=multi callback_group=reentrant sent=8 recv=14 max_concurrent=2
+[1]+  Done                    cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup selftest.launch.py > /tmp/selftest_final.log 2>&1
+ZOMBIES2=0
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ ls -dt ~/.ros/log/*/ | head -3
+ls -dt ~/.ros/log/*/ | head -3
+/root/.ros/log/2026-12-22-17-17-56-847630-ubuntu-8449/
+/root/.ros/log/2026-12-22-17-17-35-461945-ubuntu-8356/
+/root/.ros/log/2026-12-22-17-16-09-493511-ubuntu-8062/
+root@ubuntu:~/vision_ws# 
+### CMD (1)
+$ grep -h 'params:' ~/.ros/log/python3_*.log | tail -3
+grep -h 'params:' ~/.ros/log/python3_*.log | tail -3
+[INFO] [1797931056.036428150] [vision_image_stats]: params: canny_low=60 canny_high=160 downscale=2
+[INFO] [1797931055.835557575] [vision_health]: params: period_s=2.0 thermal_path=/sys/class/thermal/thermal_zone0/temp load_warn=4.0 temp_warn_c=75.0 disk_warn_percent=90.0
+[INFO] [1797931077.180434800] [vision_selftest]: params: pub_rate_hz=2.0 sink_delay_ms=150 executor=multi callback_group=reentrant
+root@ubuntu:~/vision_ws# 

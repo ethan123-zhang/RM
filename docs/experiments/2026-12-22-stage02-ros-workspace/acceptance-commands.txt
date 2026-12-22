@@ -1,0 +1,10 @@
+date -Is; uptime; free -h | head -2
+colcon --version 2>&1 | head -2
+cd ~/vision_ws && source /opt/ros/humble/setup.bash && colcon build --symlink-install 2>&1 | tail -3
+cd ~/vision_ws && source install/setup.bash && ros2 pkg list | grep '^vision' | sort
+cd ~/vision_ws && source install/setup.bash && python3 src/vision/vision_perception/test/test_stats.py 2>&1 | tail -3
+cd ~/vision_ws && source install/setup.bash && python3 src/vision/vision_diagnostics/test/test_health.py 2>&1 | tail -3
+cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup vision_stack.launch.py > /tmp/stack_final.log 2>&1 & sleep 9; grep 'params:' /tmp/stack_final.log; timeout 6 stdbuf -oL ros2 topic hz /vision/camera/image_raw 2>&1 | head -3; pkill -INT -f 'ros2 launch vision_bringup'; sleep 6; echo ZOMBIES=$(ps -ef | grep vision_ | grep -v grep | wc -l); echo NODES=$(timeout 5 ros2 node list | wc -l)
+cd ~/vision_ws && source install/setup.bash && nohup ros2 launch vision_bringup selftest.launch.py > /tmp/selftest_final.log 2>&1 & sleep 6; grep 'max_concurrent' /tmp/selftest_final.log | tail -1; pkill -INT -f 'ros2 launch vision_bringup'; sleep 4; echo ZOMBIES2=$(ps -ef | grep vision_ | grep -v grep | wc -l)
+ls -dt ~/.ros/log/*/ | head -3
+grep -h 'params:' ~/.ros/log/python3_*.log | tail -3
