@@ -103,7 +103,8 @@ nmcli -t -f DEVICE,STATE dev  -> eth1:connected ; eth0:disconnected ; lo:unmanag
 | 官方 BPU 目标检测示例 | **PASS**：`ultralytics_yolo11.py` `EXIT=0`，`[Saved] Result saved to: /tmp/result_yolo11.jpg` | `console-bpu-run.txt` |
 
 说明：镜像里**没有 `demo_nodes_cpp`**，所以 01.07 用自写的等价最小节点验证（两个节点、话题、类型 `std_msgs/String`、`MultiThreadedExecutor`），
-这不是"官方 demo"，但足以证明 rclpy + DDS + 执行器在本机可用。脚本经 base64 分块上传并校验 md5（`eec0b91c9675b8f349e86877b80be64f`，1001 B）。
+这不是"官方 demo"，但足以证明 rclpy + DDS + 执行器在本机可用。脚本经 base64 分块上传并校验 md5（`eec0b91c9675b8f349e86877b80be64f`，1001 B），
+已存为可复跑脚本 [tools/s100_env/rclpy_selftest.py](../../../tools/s100_env/rclpy_selftest.py)。
 
 ### 2.7 其他现场发现
 
