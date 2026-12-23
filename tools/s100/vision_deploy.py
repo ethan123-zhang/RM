@@ -1,8 +1,8 @@
-"""把仓库里的 vision/ 源码同步到板上 ~/vision_ws/src/vision。
+"""通过调试串口把仓库里的 vision/ 源码部署到板端 sunrise 工作空间。
 
-整包传输（tar.gz 一次上行 + md5 校验），不做增量；板上只部署不开发。
+整包传输（tar.gz 一次上行 + md5 校验），会替换目标源码目录；日常开发优先使用 SSH。
 
-用法：py -3.12 vision_deploy.py [--port COM27] [--src E:\\RM\\vision] [--dest ~/vision_ws]
+用法：py -3.12 vision_deploy.py [--port COM27] [--src E:\\RM\\vision] [--dest /home/sunrise/vision_ws]
 """
 
 import argparse
@@ -16,6 +16,7 @@ import tempfile
 from serial_console import Console
 
 SKIP = {'__pycache__', 'build', 'install', 'log', '.pytest_cache'}
+DEFAULT_DEST = '/home/sunrise/vision_ws'
 
 
 def build_archive(src: pathlib.Path) -> bytes:
@@ -34,7 +35,7 @@ def main(argv=None):
     parser.add_argument('--port', default='COM27')
     parser.add_argument('--src', default=str(
         pathlib.Path(__file__).resolve().parents[2] / 'vision'))
-    parser.add_argument('--dest', default='~/vision_ws')
+    parser.add_argument('--dest', default=DEFAULT_DEST)
     args = parser.parse_args(argv)
 
     src = pathlib.Path(args.src).resolve()
@@ -53,11 +54,15 @@ def main(argv=None):
                 "$ROS_DISTRO", verify_echo=False)
         remote_tgz = '/tmp/vision_src.tgz'
         con.put(str(local), remote_tgz)
-        con.run(f'mkdir -p {args.dest}/src', verify_echo=False)
-        con.run(f'rm -rf {args.dest}/src/vision', verify_echo=False)
+        # 默认工作空间属于 SSH 用户，串口救援部署也以该用户写入。
+        prefix = 'runuser -u sunrise -- ' if args.dest == DEFAULT_DEST else ''
+        if prefix:
+            con.run(f'chmod 0644 {remote_tgz}', verify_echo=False)
+        con.run(f'{prefix}mkdir -p {args.dest}/src', verify_echo=False)
+        con.run(f'{prefix}rm -rf {args.dest}/src/vision', verify_echo=False)
         out = con.run(
-            f'tar -xzf {remote_tgz} -C {args.dest}/src && '
-            f'find {args.dest}/src/vision -type f | wc -l', verify_echo=False)
+            f'{prefix}tar -xzf {remote_tgz} -C {args.dest}/src && '
+            f'{prefix}find {args.dest}/src/vision -type f | wc -l', verify_echo=False)
         print(out)
         con.run('rm -f /tmp/vision_src.tgz', verify_echo=False)
     finally:

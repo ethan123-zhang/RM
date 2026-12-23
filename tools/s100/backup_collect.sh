@@ -4,15 +4,16 @@
 set -e
 
 OUT=/tmp/s100_backup
+WORKSPACE=${S100_VISION_WS:-/home/sunrise/vision_ws}
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-cd /root/vision_ws
+cd "$WORKSPACE"
 tar -czf "$OUT/vision_ws_install.tgz" install
 
 cd /
 tar -czf "$OUT/board_logs.tgz" \
-    root/.ros/log \
+    home/sunrise/.ros/log root/.ros/log \
     tmp/stack.log tmp/stack10.log tmp/stack_final.log \
     tmp/selftest_multi.log tmp/selftest_multi2.log \
     tmp/selftest_single.log tmp/selftest_final.log 2>/dev/null || true
@@ -27,7 +28,7 @@ tar -czf "$OUT/stage03_perf.tgz" \
     official1440.log post4.log stage03_official.log kite1440.jpg \
     stage03_result_yolo11.jpg 2>/dev/null || true
 
-cd /root/vision_ws/src
+cd "$WORKSPACE/src"
 find . -type f | sort | xargs md5sum > "$OUT/src_md5.txt"
 
 {
@@ -51,10 +52,10 @@ find . -type f | sort | xargs md5sum > "$OUT/src_md5.txt"
         /usr/local/lib/python3.10/dist-packages/colcon_core-*.egg-info/PKG-INFO
     md5sum /usr/local/bin/colcon
     echo "== ros vision pkgs =="
-    bash -c '. /opt/ros/humble/setup.bash && cd /root/vision_ws && . install/setup.bash && ros2 pkg list | grep "^vision" | sort'
+    bash -c '. /opt/ros/humble/setup.bash && cd "$1" && . install/setup.bash && ros2 pkg list | grep "^vision" | sort' sh "$WORKSPACE"
     echo "== dir sizes (MB) =="
-    du -sm /root/vision_ws/install /root/vision_ws/src /root/vision_ws/build \
-        /root/.ros/log /tmp/s100_backup 2>/dev/null
+    du -sm "$WORKSPACE/install" "$WORKSPACE/src" "$WORKSPACE/build" \
+        /home/sunrise/.ros/log /root/.ros/log /tmp/s100_backup 2>/dev/null
 } > "$OUT/board_state.txt" 2>&1
 
 cd "$OUT"

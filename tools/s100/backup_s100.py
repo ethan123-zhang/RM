@@ -137,9 +137,9 @@ def main(argv=None):
         '| 文件 | 大小 | md5 | 内容 |',
         '|---|---|---|---|',
         f'| vision_ws_install.tgz | {(out_dir / "vision_ws_install.tgz").stat().st_size} '
-        f'| `{md5(out_dir / "vision_ws_install.tgz")}` | 板端 `~/vision_ws/install` 树 |',
+        f'| `{md5(out_dir / "vision_ws_install.tgz")}` | 板端 `/home/sunrise/vision_ws/install` 树 |',
         f'| board_logs.tgz | {(out_dir / "board_logs.tgz").stat().st_size} '
-        f'| `{md5(out_dir / "board_logs.tgz")}` | `~/.ros/log` 与 /tmp 下运行日志 |',
+        f'| `{md5(out_dir / "board_logs.tgz")}` | `/home/sunrise/.ros/log`、历史 root 日志与 /tmp 下运行日志 |',
         f'| board_state.txt | {(out_dir / "board_state.txt").stat().st_size} '
         f'| `{md5(out_dir / "board_state.txt")}` | 系统/ROS/colcon 状态快照 |',
         f'| src_md5.txt | {(out_dir / "src_md5.txt").stat().st_size} '
@@ -149,7 +149,7 @@ def main(argv=None):
         lines.append(f'| {name} | {size} | `{digest}` | 板端 colcon 离线引导包 |')
     lines += [
         '',
-        '## 源码一致性（板端 `~/vision_ws/src/vision` ↔ 仓库 `vision/`）',
+        '## 源码一致性（板端 `/home/sunrise/vision_ws/src/vision` ↔ 仓库 `vision/`）',
         '',
         f'- 板端文件 {len(board_md5)} 个，仓库文件 {len(repo_md5)} 个',
         f'- 不一致：{len(changed)} 个 {changed[:5]}',
@@ -160,11 +160,11 @@ def main(argv=None):
         '',
         '1. 串口装入 colcon：`py -3.12 tools\\s100\\serial_console.py put '
         'colcon-jazzy.tgz /tmp/colcon-jazzy.tgz`（bin 同理），按 README §3 解包到 `/usr/local`。',
-        '2. 部署源码并构建：`py -3.12 tools\\s100\\vision_deploy.py`，板上 '
-        '`colcon build --symlink-install`。',
+        '2. 部署源码并构建：`py -3.12 tools\\s100\\vision_deploy.py`，通过 SSH 登录 sunrise，在 '
+        '`~/vision_ws` 中执行 `colcon build --symlink-install`。',
         '3. 如需还原当时的 install 树（含生成的 setup 脚本）：板上执行 '
         '`tar -xzf vision_ws_install.tgz -C ~/vision_ws`。',
-        '4. 日志解包查看：`tar -xzf board_logs.tgz`（内含 `root/.ros/log` 与 `/tmp` 运行日志）。',
+        '4. 日志解包查看：`tar -xzf board_logs.tgz`（内含 sunrise、root 的 ROS 日志及 `/tmp` 运行日志）。',
         '',
     ]
     (out_dir / 'manifest.md').write_text('\n'.join(lines), encoding='utf-8')

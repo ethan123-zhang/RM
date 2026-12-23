@@ -7,14 +7,14 @@
 ## 1. 布局
 
 ```text
-vision/                     # 仓库内源码（唯一开发位置，板上只部署）
+vision/                     # 仓库内版本化源码
 ├── vision_bringup/         # launch、参数装配、统一启动入口 + 多线程自检节点
 ├── vision_camera/          # 相机图像源；硬件到货前用合成图案代替（阶段 05 换 MVS SDK）
 ├── vision_perception/      # 通用视觉实验（阶段 03/06 扩 YOLO/BPU）
 └── vision_diagnostics/     # 只读状态监测与告警（阶段 07/09 扩 CAN/IMU）
 ```
 
-板上工作空间固定为 `~/vision_ws`，`src/vision` 由主机部署（`tools/s100/vision_deploy.py`）。
+板上正式工作空间为 `/home/sunrise/vision_ws`。日常通过 SSH 以 `sunrise` 登录后进行构建、运行和调试，变更应同步回仓库内的版本化源码。串口部署工具 `tools/s100/vision_deploy.py` 用于离线恢复时替换源码目录，使用前先保存板端未同步的修改。
 构建产物 `build/ install/ log/` 不入库。
 
 ## 2. 包与接口
@@ -49,7 +49,7 @@ ros2 launch vision_bringup vision_stack.launch.py
 - 每个节点启动时打印版本、ROS 发行版、关键参数，便于把日志反查到参数。
 - 原始 rosbag/图像序列/模型不入库。
 
-## 5. 当前状态（2026-12-22）
+## 5. 当前状态（2026-12-23）
 
 - 板端 Ubuntu 22.04 + Humble **已验收**：`colcon build --symlink-install` 4 包全过；
   `ros2 launch vision_bringup vision_stack.launch.py` 三节点起停干净；yaml 改值生效；
@@ -57,4 +57,4 @@ ros2 launch vision_bringup vision_stack.launch.py
   [2026-12-22-stage02-ros-workspace](../docs/experiments/2026-12-22-stage02-ros-workspace/README.md)。
 - 前置：板端原本**没有 colcon 且无网络**，现用 WSL Jazzy 的纯 Python colcon 临时引导到
   `/usr/local`（`tools/s100/README.md` §3），网络恢复后应换回 apt 版。
-- 仍阻塞：eth1 未插线（无 SSH）、相机/镜头未到货、Wi-Fi 模组未装。
+- 2026-12-23 Intel 8265 无线网络及 SSH 实际开发已验收。视觉工作空间迁移至 `sunrise` 家目录后，四包重建 7.31 s，并再次验证三节点正常启动和退出。eth1 有线链路及相机/镜头实物待验。

@@ -1,6 +1,6 @@
-# S100 串口工具（以太网/SSH 未通期间的唯一通路）
+# S100 串口工具
 
-板端 `eth1` 至今未插网线（`operstate=down`），所以设备操作全走 USB-C 调试串口：
+板端 `eth1` 尚未插网线（`operstate=down`）。2026-12-23 已通过 Intel 8265 建立临时 Wi-Fi 连接，串口继续作为调试与离线恢复通道：
 
 | 项 | 值 |
 |---|---|
@@ -30,9 +30,20 @@ py -3.12 serial_console.py get /tmp/out.txt .\out.txt
 
 ## 2. 部署与构建
 
+2026-12-23 起日常通过 SSH 登录 `sunrise`，正式工作空间为 `/home/sunrise/vision_ws`。
+
+```bash
+ssh sunrise@<S100当前无线IP>
+source /opt/ros/humble/setup.bash
+cd ~/vision_ws
+colcon build --symlink-install
+source install/setup.bash
+```
+
+串口部署作为离线恢复入口，会替换板端 `src/vision`，先保存未同步的板端修改：
+
 ```powershell
-py -3.12 vision_deploy.py            # 仓库 vision/ -> ~/vision_ws/src/vision
-py -3.12 serial_console.py exec "cd ~/vision_ws && colcon build --symlink-install"
+py -3.12 vision_deploy.py            # 仓库 vision/ -> /home/sunrise/vision_ws/src/vision
 ```
 
 ## 3. 板端 colcon（镜像里没有、且当前无网）
@@ -80,3 +91,17 @@ BPU 模型吞吐与端到端帧率工具在 [perf/](perf/README.md)：`bench_yol
 parity + 10 min 稳定性）、`bench_model_one.py`（单模型纯 BPU 耗时）。
 2026-12-22 实测 YOLO11n 640 单流端到端 6.27 ms / 159.6 FPS、PIPE2 190.6 FPS，记录见
 [docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/](../../docs/experiments/2026-12-22-stage03-bpu-yolo-150fps/README.md)。
+
+## 6. Intel Wireless-AC 8265（2026-12-23 实测）
+
+PCI ID `8086:24fd` 可枚举，原镜像未启用 Intel 无线驱动。使用 Linux 6.1.112 的 `iwlwifi` 源码与板端原有内核头文件编译两个模块，安装 `iwlwifi-8265-36.ucode` 后成功生成 `wlan0`。现有内核启用强制模块签名，使用板端官方 Kbuild 流程签名。
+
+备份位于 `_backups/s100/2026-12-23-intel-8265/installed-driver.tar.gz`（包含已签名模块、固件和编译日志）。只适用于本轮实测的内核 `6.1.112-rt43-DR-4.0.3-2508182243-g2e3829-ge68b6e`。安装位置：
+
+- `/lib/modules/$(uname -r)/extra/intel-8265/iwlwifi.ko`
+- `/lib/modules/$(uname -r)/extra/intel-8265/iwlmvm.ko`
+- `/lib/firmware/iwlwifi-8265-36.ucode`
+
+恢复模块前核对备份 SHA256、`modinfo -F vermagic` 和 `uname -r`，并核对签名。安装后运行 `depmod -a`、`modprobe iwlwifi`、`modprobe iwlmvm`，以 `lspci -nnk`、`iw dev`、固件加载日志与 `nmcli device status` 核验。
+
+实测无线网络 DHCP、网关 4/4、公网 ICMP 3/3、DNS、HTTPS 200、PC 到板端 Ping 4/4 及 SSH TCP/22 可达。后续已核验主机指纹并以 `sunrise` 登录，SFTP 双向传输、C++ 编译执行、Python 与 ROS 2 `rclpy` 导入均通过。视觉工作空间已迁至 `/home/sunrise/vision_ws`（`sunrise` 所有），四包构建 7.31 s、三节点正常启停通过，原 `/root/vision_ws` 保留作回退。连接使用临时 NetworkManager 配置，凭据不持久化，重启后需重新连接，驱动的重启后自动加载尚未实测。

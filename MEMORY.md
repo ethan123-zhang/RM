@@ -8,7 +8,7 @@
 - **RM 1V1 视觉系统（2026-12-22 启动）**：开发依据 [RM_1V1_视觉系统开发计划.md](RM_1V1_视觉系统开发计划.md)（V0.2）；
   阶段 01 已用 **USB-C 调试串口（COM27/921600）**打通板端：Ubuntu 22.04.5 / 4.0.3-Beta / A78AE×6 /
   ROS Humble 183 包 / `hbm_runtime` 0.1.0 均实测；rclpy 双节点、C++、官方 YOLO11 BPU 示例跑通；
-  **以太网未插线**，SSH 与 01.02–01.04 仍阻塞。记录 [docs/experiments/2026-12-22-s100-env/README.md](docs/experiments/2026-12-22-s100-env/README.md)。
+  **2026-12-23 Intel 8265 已通过新增驱动联网**：`wlan0`、DHCP、公网 HTTPS、PC 与 S100 Ping 均验证通过；`sunrise` SSH 登录、SFTP 双向传输、C++ 编译运行、Python 和 ROS 2 环境已实测通过。视觉工作空间已迁移至 `/home/sunrise/vision_ws`，普通用户拥有并完成四包构建与三节点启停；日常开发优先通过 SSH。无线为临时连接，有线仍待验。历史记录 [docs/experiments/2026-12-22-s100-env/README.md](docs/experiments/2026-12-22-s100-env/README.md)，恢复办法见 [串口工具说明](tools/s100/README.md)。
   **阶段 02 已板端验收通过**：`vision/` 四包（bringup/camera/perception/diagnostics）在 `~/vision_ws`
   `colcon build` 4 包 7.4 s、统一 launch 起停干净、yaml 改值生效、日志可反查、多线程自检 2/1 对照；
   板端原无 colcon，用 WSL Jazzy 纯 Python colcon 0.21.3 临时引导到 `/usr/local`（网络恢复后换 apt），
