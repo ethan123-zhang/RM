@@ -1,5 +1,7 @@
 # 项目进度
 
+> 2026-12-25 S100 独立进程组两次单信号停机通过，重启后 Wi-Fi 自动连接，DHCP 分配 192.168.155.111/24，用户手动 SSH 登录成功，节点状态待核对。负载采样 60 条，CPU 平均 57.61%，BPU 12–15%，BPU 温度最高 47.95°C。见[验收记录](vision/2026-12-25-s100-unplug.md)。
+
 > 唯一“现在进行时”。每次会话结束更新；历史细节放 `docs/issues/` 与 `docs/decisions/`。
 > 最后更新：2026-12-23（**S100 视觉工作空间已迁移至 `/home/sunrise/vision_ws`，日常开发走 SSH**。通过普通 SSH 用户复制原 `/root/vision_ws/src`，源码逐文件一致，全部工作空间文件归 `sunrise`。重新 `colcon build --symlink-install` 四包 7.31 s 全过，统一 launch 三节点运行并正常退出。原 root 工作空间保留作回退；新工作空间源码、install 树与日志已通过 SFTP 备份并校验 SHA256，位于 `_backups/s100/2026-12-23-vision-ssh/`。）
 > 上一轮：2026-12-23（**S100 SSH 远程开发实测通过**：核验主机指纹后以 `sunrise` 登录，SFTP 上传源码及 SHA256 校验、板端 g++ 11.4 编译与执行、SFTP 下载、Python 3.10 与 ROS 2 Humble `rclpy` 导入均通过。测试文件已清理。有线链路仍待验。）
